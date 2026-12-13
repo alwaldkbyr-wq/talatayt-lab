@@ -40,12 +40,15 @@ jobs:
             rel=$(GH_TOKEN="$SRC_TOKEN" gh api "repos/$repo/releases?per_page=30" \
               --jq "[.[] | select(.draft|not) | select($pre or (.prerelease|not)) | select(any(.assets[]; .name|endswith(\".apk\")))][0]" || true)
             if [ -z "$rel" ] || [ "$rel" = "null" ]; then echo "::warning::$id: no release with an APK (or no access)"; continue; fi
-            src_tag=$(jq -r .tag_name <<<"$rel")
+            src_tag=$(jq -r '.tag_name // empty' <<<"$rel" 2>/dev/null || true)
+            if [ -z "$src_tag" ]; then echo "::warning::$id: cannot read releases of $repo (is the $secret secret set?)"; continue; fi
             version=$(sed -E 's/^v//; s/[-_.]build[-_.]?[0-9]+$//' <<<"$src_tag")
             tag="$id-v$version"
             if GH_TOKEN="$DST_TOKEN" gh release view "$tag" -R "$DST_REPO" >/dev/null 2>&1; then echo "already mirrored: $tag"; continue; fi
             dir=$(mktemp -d)
-            GH_TOKEN="$SRC_TOKEN" gh release download "$src_tag" -R "$repo" -p "*.apk" -D "$dir"
+            if ! GH_TOKEN="$SRC_TOKEN" gh release download "$src_tag" -R "$repo" -p "*.apk" -D "$dir"; then
+              echo "::warning::$id: download failed"; continue
+            fi
             jq -r '.body // ""' <<<"$rel" > "$dir/notes.md"
             flags=()
             [ "$(jq -r .prerelease <<<"$rel")" = "true" ] && flags+=(--prerelease)
