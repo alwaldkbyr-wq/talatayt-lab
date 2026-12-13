@@ -16,7 +16,7 @@
 ```
 index.html          الصفحة الرئيسية
 apps.html           كل التطبيقات (بحث + تصفية حسب الفئة)
-app.html?id=…       صفحة تفاصيل تطبيق واحد
+app.html            قالب صفحة التطبيق (تُولَّد منه صفحة لكل تطبيق: apps/<id>/)
 releases.html       سجل الإصدارات لكل التطبيقات (?app=… لتطبيق واحد)
 about.html          عن المختبر
 contact.html        التواصل (من data/site.json)
@@ -33,6 +33,7 @@ assets/apps/<id>/      أيقونة التطبيق ولقطات الشاشة
 assets/img/            الشعار وأيقونات الموقع وصورة المشاركة
 
 scripts/validate-data.mjs     يفحص data/apps.json قبل النشر
+scripts/build-site.mjs        يبني الموقع المنشور في _site/ (الصفحات، sitemap.xml، robots.txt)
 .github/workflows/pages.yml   النشر التلقائي على GitHub Pages
 ```
 
@@ -147,21 +148,57 @@ scripts/validate-data.mjs     يفحص data/apps.json قبل النشر
 2. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. ادمج التغييرات إلى `main`. سيعمل سير العمل «Deploy to GitHub Pages» تلقائياً.
 
-سير العمل يفحص البيانات أولاً (`scripts/validate-data.mjs`)، ثم ينشر الملفات العامة فقط.
+سير العمل يفحص البيانات أولاً (`scripts/validate-data.mjs`)، ثم يبني الموقع (`scripts/build-site.mjs`) وينشره.
+يعمل النشر عند كل تعديل على `main`، وبعد كل نسخ لملفات APK، ومرة يومياً.
 
 **عن الرابط:** مستودع باسم `talatayt-lab` داخل الحساب `alwaldkbyr-wq` يُنشر على
 `https://alwaldkbyr-wq.github.io/talatayt-lab/`.
 الرابط `https://talatayt-lab.github.io/` يتطلب حساباً أو منظمة على GitHub باسم `talatayt-lab` ومستودعاً باسم `talatayt-lab.github.io`.
-كل روابط الموقع نسبية، فينتقل كما هو. عند النقل: غيّر `<base href>` في `404.html` إلى `/`، وحدّث الروابط المطلقة في `robots.txt` و`sitemap.xml` و`data/site.json` وأوسمة `canonical`/`og` في صفحات HTML.
+كل روابط الموقع نسبية. عند النقل إلى رابط آخر يكفي تغيير `siteUrl` في `data/site.json`؛ الروابط الأساسية (canonical) وsitemap.xml وrobots.txt تُولَّد منه.
+
+---
+
+## محركات البحث (SEO)
+
+يُبنى الموقع بحيث تقرؤه محركات البحث كاملاً، دون أي خدمة مدفوعة:
+
+- **صفحة مستقلة لكل تطبيق** بلغتين: `apps/<id>/` بالعربية و`en/apps/<id>/` بالإنجليزية، مع عنوان ووصف خاصين، وبيانات منظَّمة `SoftwareApplication` للتطبيقات المنشورة.
+- **رابط مستقل لكل لغة:** العربية في الجذر والإنجليزية تحت `en/`، مع وسوم `hreflang` و`lang`/`dir` الصحيحة. الزائر يُنقل تلقائياً إلى لغته المحفوظة أو لغة متصفحه، أما زواحف محركات البحث فلا تُنقل.
+- **المحتوى مكتوب داخل HTML** (قوائم التطبيقات، الإصدارات، الروابط)، فيُقرأ حتى دون JavaScript.
+- لكل صفحة: عنوان ووصف فريدان، ورابط أساسي (canonical)، ووسوم Open Graph وTwitter. لا توجد أي صفحة عامة عليها `noindex`.
+- `sitemap.xml` و`robots.txt` يُولَّدان تلقائياً عند كل نشر من `data/apps.json`، فأي تطبيق جديد يدخل خريطة الموقع وحده.
+
+> ملاحظة صريحة: محركات البحث تقرأ `robots.txt` من جذر النطاق فقط (`alwaldkbyr-wq.github.io/robots.txt`)، لا من `/talatayt-lab/robots.txt`. هذا لا يمنع الأرشفة (لا يوجد ملف يحظر الزواحف)، لكن يجب **إرسال خريطة الموقع يدوياً** من Google Search Console كما في الخطوات التالية.
+
+### تسجيل الموقع في Google Search Console (مجاني)
+
+1. افتح [Google Search Console](https://search.google.com/search-console) وسجّل الدخول بحساب Google.
+2. اضغط **Add property** واختر **URL prefix**، واكتب:
+   `https://alwaldkbyr-wq.github.io/talatayt-lab/`
+3. في طرق التحقق اختر **HTML tag**، وانسخ قيمة `content` فقط من الوسم الذي يظهر لك
+   (مثال: `<meta name="google-site-verification" content="abc123…">` ← انسخ `abc123…`).
+4. ضعها في `data/site.json`:
+   ```json
+   "googleSiteVerification": "abc123…"
+   ```
+   ثم احفظ على `main` وانتظر انتهاء النشر في تبويب Actions (دقيقة أو دقيقتان).
+   (بديل: طريقة **HTML file**: ضع اسم الملف الذي يعطيك إياه Google، مثل `"googleSiteVerificationFile": "google1234abcd.html"`، وسيُنشأ الملف تلقائياً.)
+5. ارجع إلى Search Console واضغط **Verify**.
+6. من القائمة الجانبية افتح **Sitemaps**، واكتب `sitemap.xml` ثم **Submit**.
+7. (اختياري) من **URL inspection** الصق رابط الصفحة الرئيسية واضغط **Request indexing**.
+
+الأرشفة تستغرق عادة من أيام إلى أسابيع، وتتابعها من تقرير **Pages** في Search Console. لا تعتبر الموقع مؤرشفاً قبل أن يظهر ذلك هناك.
+يمكن أيضاً إضافة الموقع مجاناً إلى [Bing Webmaster Tools](https://www.bing.com/webmasters) باستيراده مباشرة من Search Console.
 
 ---
 
 ## التشغيل محلياً
 
 ```bash
-python3 -m http.server 8000
-# ثم افتح http://localhost:8000
-node scripts/validate-data.mjs   # فحص البيانات
+python3 -m http.server 8000          # معاينة سريعة للقوالب: http://localhost:8000
+node scripts/validate-data.mjs       # فحص البيانات
+SITE_URL=http://localhost:8000/ node scripts/build-site.mjs && python3 -m http.server -d _site 8000
+                                     # معاينة النسخة المبنية كما ستُنشر
 ```
 
 (يجب تشغيل خادم؛ فتح الملفات مباشرة بـ file:// يمنع قراءة ملفات JSON.)
@@ -170,4 +207,4 @@ node scripts/validate-data.mjs   # فحص البيانات
 
 ## English summary
 
-Official static website of TALATAYT LAB (HTML/CSS/vanilla JS, no build step, no backend). Bilingual AR (RTL) / EN (LTR) with saved preference, light/dark theme, app catalogue with search & filters, app detail pages, release history with direct APK downloads from GitHub Releases, and optional live sync from public GitHub Releases. Edit `data/apps.json` to add apps and releases; pushes to `main` are validated and deployed to GitHub Pages by `.github/workflows/pages.yml`.
+Official static website of TALATAYT LAB (HTML/CSS/vanilla JS, no backend, no dependencies; a small Node script pre-renders per-language and per-app pages, sitemap.xml and robots.txt at deploy time). Bilingual AR (RTL) / EN (LTR) with saved preference, light/dark theme, app catalogue with search & filters, app detail pages, release history with direct APK downloads from GitHub Releases, and optional live sync from public GitHub Releases. Edit `data/apps.json` to add apps and releases; pushes to `main` are validated and deployed to GitHub Pages by `.github/workflows/pages.yml`.
