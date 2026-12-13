@@ -365,6 +365,7 @@
     el.innerHTML =
       '<div class="container"><div class="footer-grid">' +
         '<div class="footer-about"><a class="brand" href="./"><span class="brand-mark">' + I.logo + '</span><span class="brand-name"><b>TALATAYT</b> <span>LAB</span></span></a>' +
+        '<p class="footer-brand">' + esc(t("footer.brand")) + "</p>" +
         "<p>" + esc(t("brand.desc")) + " — " + esc(t("brand.tagline")) + "</p></div>" +
         '<div class="footer-col"><h3>' + esc(t("footer.explore")) + "</h3><ul>" +
           '<li><a href="apps.html">' + esc(t("nav.apps")) + "</a></li>" +
