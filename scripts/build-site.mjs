@@ -23,6 +23,8 @@ const SITE_DATA = JSON.parse(read("data/site.json"));
 const SITE = String(process.env.SITE_URL || SITE_DATA.siteUrl || "").replace(/\/?$/, "/");
 if (!/^https:\/\//.test(SITE) && !process.env.SITE_URL) throw new Error("data/site.json: siteUrl must be the https address of the site");
 const LANGS = ["ar", "en"];
+// Brand names used for search (structured data). Edit here if the spelling changes.
+const BRAND = { name: "TALATAYT LAB", alternateName: ["تلاتيت لاب", "تلاتايت لاب", "TALATAYT Lab"] };
 const PAGES = [
   { file: "index.html", path: "" },
   { file: "apps.html", path: "apps.html" },
@@ -155,10 +157,27 @@ const empty = (lang, k1, k2) => `<div class="empty"><h3>${esc(t(lang, k1))}</h3>
 const NAV = [["nav.home", ""], ["nav.apps", "apps.html"], ["nav.releases", "releases.html"], ["nav.about", "about.html"], ["nav.contact", "contact.html"]];
 const header = (lang) => `<div class="container header-inner"><a class="brand" href="${prefix(lang) || "./"}"><span class="brand-name"><b>TALATAYT</b> <span>LAB</span></span></a>` +
   `<nav class="nav" aria-label="${esc(t(lang, "nav.menu"))}"><ul>${NAV.map(([k, p]) => `<li><a href="${prefix(lang) + p || "./"}">${esc(t(lang, k))}</a></li>`).join("")}</ul></nav></div>`;
-const footer = (lang, apps) => `<div class="container"><p>${esc(t(lang, "brand.desc"))} — ${esc(t(lang, "brand.tagline"))}</p><ul>` +
+const footer = (lang, apps) => `<div class="container"><p>${esc(t(lang, "footer.brand"))}</p><p>${esc(t(lang, "brand.desc"))} — ${esc(t(lang, "brand.tagline"))}</p><ul>` +
   NAV.map(([k, p]) => `<li><a href="${prefix(lang) + p || "./"}">${esc(t(lang, k))}</a></li>`).join("") +
   apps.filter((a) => a.status !== "placeholder").map((a) => `<li><a href="${prefix(lang) + appPath(a)}">${esc(L(lang, a.name))}</a></li>`).join("") +
   `</ul><p><a href="${LANGS.map((l) => l).filter((l) => l !== lang).map((l) => prefix(l) || "./")[0]}" hreflang="${lang === "ar" ? "en" : "ar"}">${lang === "ar" ? "English" : "العربية"}</a></p></div>`;
+
+/* ---------- brand structured data (home page) ---------- */
+function homeLd(lang) {
+  const sameAs = (SITE_DATA.contacts || []).map((c) => c.url).filter((u) => isHttps(u));
+  const org = {
+    "@context": "https://schema.org", "@type": "Organization", "@id": SITE + "#organization",
+    name: BRAND.name, alternateName: BRAND.alternateName, url: SITE,
+    logo: SITE + "assets/img/icon-512.png", image: SITE + "assets/img/og-image.png",
+    description: t(lang, "home.desc"), sameAs: sameAs.length ? sameAs : undefined,
+  };
+  const site = {
+    "@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "#website",
+    name: BRAND.name, alternateName: BRAND.alternateName, url: SITE, inLanguage: ["ar", "en"],
+    description: t(lang, "home.desc"), publisher: { "@id": SITE + "#organization" },
+  };
+  return [site, org].map((o) => `\n<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("") + "\n";
+}
 
 /* ---------- page transformation ---------- */
 function setContainer(html, id, inner) {
@@ -190,7 +209,7 @@ function transform(src, { lang, depth, path, title, desc, image, extraHead = "",
   const other = lang === "ar" ? "en" : "ar";
   h = h.replace(/<html[^>]*>/, `<html lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}" class="no-js" data-theme="light" data-built data-lang-lock="${lang}">`);
   h = h.replace(/<base [^>]*>\n?/, "").replace(/<!-- GitHub Pages serves[^>]*-->\n?/, "");
-  h = h.replace('<meta charset="utf-8">', `<meta charset="utf-8">${depth ? `\n<base href="${"../".repeat(depth)}">` : ""}`);
+  h = h.replace('<meta charset="utf-8">', `<meta charset="utf-8">${depth ? `\n<base href="${"../".repeat(depth)}">` : ""}\n<meta name="application-name" content="${BRAND.name}">\n<meta name="apple-mobile-web-app-title" content="${BRAND.name}">`);
   h = h.replace(/(<title>)[^<]*(<\/title>)/, `$1${esc(title)}$2`);
   h = metaSet(h, 'meta name="description"', "content", desc);
   h = metaSet(h, 'meta property="og:title"', "content", title);
@@ -242,7 +261,7 @@ for (const lang of LANGS) {
   for (const pg of PAGES) {
     const src = read(pg.file);
     const tk = /data-title="([^"]+)"/.exec(src)[1], dk = /data-desc="([^"]+)"/.exec(src)[1];
-    const extra = pg.file === "index.html" ? "" : `\n<script type="application/ld+json">${JSON.stringify({
+    const extra = pg.file === "index.html" ? homeLd(lang) : `\n<script type="application/ld+json">${JSON.stringify({
       "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: t(lang, "nav.home"), item: abs(lang, "") },
         { "@type": "ListItem", position: 2, name: t(lang, tk).split(" — ")[0], item: abs(lang, pg.path) }] })}</script>\n`;

@@ -6,6 +6,7 @@
 window.TL_I18N = {
   ar: {
     "meta.siteName": "TALATAYT LAB",
+    "footer.brand": "TALATAYT LAB · تلاتيت لاب",
     "brand.desc": "استوديو برمجيات مستقل",
     "brand.tagline": "نحوّل الأفكار إلى تقنية مفيدة.",
 
@@ -20,12 +21,12 @@ window.TL_I18N = {
     "ui.lang": "Switch to English",
     "ui.langShort": "EN",
 
-    "home.title": "TALATAYT LAB — استوديو برمجيات مستقل",
-    "home.desc": "المنصّة الرسمية لتطبيقات TALATAYT LAB: اكتشف التطبيقات، اقرأ تفاصيلها، وحمّل ملفات APK مباشرة من إصدارات GitHub.",
+    "home.title": "TALATAYT LAB | تلاتيت لاب",
+    "home.desc": "TALATAYT LAB (تلاتيت لاب) استوديو برمجيات مستقل يطوّر تطبيقات أندرويد ومنتجات رقمية. اكتشف تطبيقاته وحمّل ملفات APK الرسمية مباشرة.",
     "home.kicker": "استوديو برمجيات مستقل",
     "home.heroA": "نحوّل الأفكار",
     "home.heroB": "إلى تقنية مفيدة.",
-    "home.lead": "TALATAYT LAB استوديو مستقل يصمّم ويطوّر تطبيقات عملية بعناية. هنا تجد كل تطبيقاتنا المنشورة، مع تفاصيلها، وسجل إصداراتها، وروابط تحميل مباشرة.",
+    "home.lead": "TALATAYT LAB، أو «تلاتيت لاب»، استوديو برمجيات مستقل يطوّر تطبيقات أندرويد ومنتجات رقمية مفيدة ويصمّمها بعناية. هنا تجد كل تطبيقاته المنشورة، مع تفاصيلها وسجل إصداراتها وروابط تحميل مباشرة.",
     "home.ctaApps": "استكشف التطبيقات",
     "home.ctaReleases": "آخر الإصدارات",
     "home.principlesEyebrow": "طريقتنا",
@@ -112,9 +113,9 @@ window.TL_I18N = {
     "about.desc": "تعرّف على TALATAYT LAB، استوديو البرمجيات المستقل، ورؤيته في بناء تقنية مفيدة.",
     "about.eyebrow": "من نحن",
     "about.heading": "عن TALATAYT LAB",
-    "about.lead": "استوديو برمجيات مستقل، يحوّل الأفكار إلى تقنية مفيدة.",
+    "about.lead": "تلاتيت لاب، استوديو برمجيات مستقل يحوّل الأفكار إلى تقنية مفيدة.",
     "about.storyTitle": "الفكرة",
-    "about.p1": "TALATAYT LAB استوديو برمجيات مستقل يعمل على تصميم وتطوير تطبيقات أندرويد تخدم احتياجات يومية حقيقية.",
+    "about.p1": "TALATAYT LAB، واسمه بالعربية «تلاتيت لاب» (ويُكتب أحياناً «تلاتايت لاب»)، استوديو برمجيات مستقل يصمّم ويطوّر تطبيقات أندرويد ومنتجات رقمية تخدم احتياجات يومية حقيقية.",
     "about.p2": "نؤمن بأن البرمجيات الجيدة لا تحتاج إلى تعقيد. نبدأ من المشكلة، نفهمها جيداً، ثم نبني أبسط حل يؤدي الغرض بإتقان.",
     "about.visionTitle": "الرؤية",
     "about.p3": "أن نبني مجموعة من الأدوات الموثوقة والمتقنة، بواجهات عربية أصيلة، تُنشر بشفافية مع سجل إصدارات واضح لكل تطبيق.",
@@ -161,6 +162,7 @@ window.TL_I18N = {
 
   en: {
     "meta.siteName": "TALATAYT LAB",
+    "footer.brand": "TALATAYT LAB · تلاتيت لاب",
     "brand.desc": "Independent Software Studio",
     "brand.tagline": "Ideas into useful technology.",
 
@@ -175,12 +177,12 @@ window.TL_I18N = {
     "ui.lang": "التبديل إلى العربية",
     "ui.langShort": "ع",
 
-    "home.title": "TALATAYT LAB — Independent Software Studio",
-    "home.desc": "The official home of TALATAYT LAB apps: discover apps, read the details, and download APK files directly from GitHub Releases.",
+    "home.title": "TALATAYT LAB | تلاتيت لاب",
+    "home.desc": "TALATAYT LAB (تلاتيت لاب) is an independent software studio building Android apps and digital products. Explore its apps and download official APK files directly.",
     "home.kicker": "Independent Software Studio",
     "home.heroA": "Ideas into",
     "home.heroB": "useful technology.",
-    "home.lead": "TALATAYT LAB is an independent studio that designs and builds practical apps with care. Here you'll find every published app, its details, its release history, and direct download links.",
+    "home.lead": "TALATAYT LAB (in Arabic: تلاتيت لاب) is an independent software studio that designs and builds useful Android apps and digital products. Here you'll find every published app, with its details, release history, and direct download links.",
     "home.ctaApps": "Explore apps",
     "home.ctaReleases": "Latest releases",
     "home.principlesEyebrow": "How we work",
@@ -267,9 +269,9 @@ window.TL_I18N = {
     "about.desc": "Meet TALATAYT LAB, an independent software studio, and its vision for building useful technology.",
     "about.eyebrow": "Who we are",
     "about.heading": "About TALATAYT LAB",
-    "about.lead": "An independent software studio turning ideas into useful technology.",
+    "about.lead": "TALATAYT LAB (تلاتيت لاب): an independent software studio turning ideas into useful technology.",
     "about.storyTitle": "The idea",
-    "about.p1": "TALATAYT LAB is an independent software studio that designs and develops Android apps serving real, everyday needs.",
+    "about.p1": "TALATAYT LAB, written in Arabic as «تلاتيت لاب» (sometimes «تلاتايت لاب»), is an independent software studio that designs and develops Android apps and digital products serving real, everyday needs.",
     "about.p2": "We believe good software doesn't need to be complicated. We start from the problem, understand it well, then build the simplest solution that does the job properly.",
     "about.visionTitle": "Vision",
     "about.p3": "To build a collection of reliable, well-crafted tools with genuinely Arabic-first interfaces, published openly with a clear release history for every app.",

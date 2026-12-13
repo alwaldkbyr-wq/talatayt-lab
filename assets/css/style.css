@@ -536,3 +536,11 @@ html[lang="ar"] .eyebrow, html[lang="ar"] .footer-col h3 { font-family: var(--fo
 .follow-youtube:hover { color: #e62117; border-color: #e62117; }
 .follow-facebook:hover { color: #1877f2; border-color: #1877f2; }
 .follow-tiktok:hover { color: #ee1d52; border-color: #ee1d52; }
+
+/* Brand line inside the home page <h1> (both names, for brand searches) */
+.hero-brand { display: block; margin-bottom: 18px; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--muted); letter-spacing: 0; }
+.hero-brand .hb-en { font-family: var(--font-en); letter-spacing: .16em; }
+.hero-brand .hb-ar { font-family: var(--font-ar); }
+.hero-brand .hb-sep { color: var(--accent); margin-inline: 4px; }
+.footer-about .footer-brand { margin-top: 14px; color: var(--text-2); font-weight: 600; }
+.footer-about .footer-brand + p { margin-top: 6px; }
