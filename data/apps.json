@@ -154,13 +154,13 @@
         "ar": "يزن الشعر العربي على بحور الخليل الستة عشر، ويكشف الكسر، ويفحص القافية، ويشكّل الأبيات، ويعين على نظم القصائد. المرجع العلمي: «ميزان الذهب في صناعة شعر العرب» للسيد أحمد الهاشمي.",
         "en": "Weighs Arabic poetry against the sixteen classical meters of al-Khalil, detects broken metre, checks rhyme, adds diacritics and helps compose poems. Scholarly reference: \"Mizan al-Dhahab fi Sina'at Shi'r al-'Arab\" by al-Sayyid Ahmad al-Hashimi."
       },
-      "icon": null,
+      "icon": "assets/apps/meezan-alshier/icon.png",
       "category": {
         "ar": "أدب وشعر",
         "en": "Literature & poetry"
       },
       "platform": "Android",
-      "minimumAndroidVersion": null,
+      "minimumAndroidVersion": "8.0",
       "currentVersion": null,
       "repositoryUrl": "https://github.com/harethtalatayt3-hue/meezan-alshier",
       "githubRepo": null,
