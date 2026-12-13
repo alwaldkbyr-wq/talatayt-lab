@@ -277,7 +277,8 @@
           "en": "Multi-device cloud sync with accounts of different roles"
         }
       ],
-      "releases": []
+      "releases": [],
+      "hidden": true
     },
     {
       "id": "al-tallah",
@@ -456,7 +457,8 @@
           "en": "Arabic troubleshooting and maintenance guide, and a print log"
         }
       ],
-      "releases": []
+      "releases": [],
+      "hidden": true
     },
     {
       "id": "macro-talatayt",
@@ -499,7 +501,8 @@
           "en": "Execution history and a dashboard showing what really runs"
         }
       ],
-      "releases": []
+      "releases": [],
+      "hidden": true
     },
     {
       "id": "tank-battle-arena",
@@ -542,7 +545,8 @@
           "en": "Maps, matches and a progression system"
         }
       ],
-      "releases": []
+      "releases": [],
+      "hidden": true
     },
     {
       "id": "quran-quiz-keeper",
@@ -572,7 +576,8 @@
       "githubRepo": null,
       "screenshots": [],
       "features": [],
-      "releases": []
+      "releases": [],
+      "hidden": true
     },
     {
       "id": "elduon",
@@ -602,7 +607,8 @@
       "githubRepo": null,
       "screenshots": [],
       "features": [],
-      "releases": []
+      "releases": [],
+      "hidden": true
     },
     {
       "id": "alfaq-tasmee",
@@ -632,7 +638,8 @@
       "githubRepo": null,
       "screenshots": [],
       "features": [],
-      "releases": []
+      "releases": [],
+      "hidden": true
     }
   ]
 }

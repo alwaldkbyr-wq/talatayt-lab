@@ -192,7 +192,8 @@
       getJSON("data/site.json").catch(function () { return {}; })
     ]).then(function (res) {
       state.site = res[1] || {};
-      var raw = (res[0] && res[0].apps) || [];
+      // "hidden": true keeps an app's data in apps.json but leaves it off the site.
+      var raw = ((res[0] && res[0].apps) || []).filter(function (a) { return !a.hidden; });
       return Promise.all(raw.map(function (a) {
         if (!a.githubRepo || a.status === "placeholder") return Promise.resolve(a);
         return fetchGithubReleases(a.githubRepo, a.githubTagPrefix).then(function (gh) {
