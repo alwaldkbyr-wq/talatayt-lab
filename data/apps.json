@@ -1,0 +1,25 @@
+{
+  "apps": [
+    {
+      "id": "upcoming-app",
+      "status": "placeholder",
+      "featured": true,
+      "name": { "ar": "تطبيق قادم", "en": "Upcoming app" },
+      "tagline": { "ar": "بيانات هذا التطبيق لم تُنشر بعد", "en": "Details for this app are not published yet" },
+      "description": {
+        "ar": "هذه بطاقة مؤقتة توضّح مكان ظهور التطبيق القادم. استبدلها ببيانات تطبيق حقيقي من ملف data/apps.json.",
+        "en": "This is a placeholder card showing where an upcoming app will appear. Replace it with a real app's data in data/apps.json."
+      },
+      "icon": null,
+      "category": { "ar": "قيد الإعداد", "en": "In preparation" },
+      "platform": "Android",
+      "minimumAndroidVersion": null,
+      "currentVersion": null,
+      "repositoryUrl": null,
+      "githubRepo": null,
+      "screenshots": [],
+      "features": [],
+      "releases": []
+    }
+  ]
+}

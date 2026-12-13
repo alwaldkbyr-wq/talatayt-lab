@@ -1,1 +1,173 @@
-# talatayt-lab
+# TALATAYT LAB — الموقع الرسمي
+
+الموقع الرسمي لـ **TALATAYT LAB**، استوديو البرمجيات المستقل: عرض التطبيقات، تفاصيلها، سجل إصداراتها، وتحميل ملفات APK مباشرة من GitHub Releases.
+
+- موقع ثابت: HTML وCSS وJavaScript فقط، بلا إطار عمل، بلا خادم، بلا خدمات مدفوعة.
+- عربي (من اليمين لليسار) وإنجليزي (من اليسار لليمين)، مع حفظ اللغة المختارة.
+- مظهر فاتح وداكن مع حفظ الاختيار.
+- يُنشر تلقائياً على GitHub Pages عند كل دفع (push) إلى الفرع `main`.
+
+**الرابط:** `https://alwaldkbyr-wq.github.io/talatayt-lab/`
+
+---
+
+## هيكل الملفات
+
+```
+index.html          الصفحة الرئيسية
+apps.html           كل التطبيقات (بحث + تصفية حسب الفئة)
+app.html?id=…       صفحة تفاصيل تطبيق واحد
+releases.html       سجل الإصدارات لكل التطبيقات (?app=… لتطبيق واحد)
+about.html          عن المختبر
+contact.html        التواصل (من data/site.json)
+404.html            صفحة الخطأ
+
+data/apps.json      ← بيانات التطبيقات والإصدارات (الملف الذي ستعدّله غالباً)
+data/site.json      ← روابط التواصل ورابط الموقع
+
+assets/css/style.css   التصميم كاملاً
+assets/js/boot.js      يطبّق اللغة والمظهر قبل ظهور الصفحة
+assets/js/i18n.js      كل نصوص الواجهة بالعربية والإنجليزية
+assets/js/main.js      منطق الموقع وعرض الصفحات
+assets/apps/<id>/      أيقونة التطبيق ولقطات الشاشة
+assets/img/            الشعار وأيقونات الموقع وصورة المشاركة
+
+scripts/validate-data.mjs     يفحص data/apps.json قبل النشر
+.github/workflows/pages.yml   النشر التلقائي على GitHub Pages
+```
+
+---
+
+## إضافة تطبيق جديد
+
+1. ارفع أيقونة التطبيق (PNG مربعة، 512×512 مثلاً) ولقطات الشاشة إلى مجلد جديد:
+   `assets/apps/<id>/icon.png` و `assets/apps/<id>/screen-1.png` …
+2. افتح `data/apps.json` وأضف كائناً داخل قائمة `"apps"`:
+
+```json
+{
+  "id": "my-app",
+  "status": "published",
+  "featured": true,
+  "name":        { "ar": "اسم التطبيق", "en": "App name" },
+  "tagline":     { "ar": "وصف قصير", "en": "Short description" },
+  "description": { "ar": "الوصف الكامل…", "en": "Full description…" },
+  "icon": "assets/apps/my-app/icon.png",
+  "category":    { "ar": "أدوات", "en": "Tools" },
+  "platform": "Android",
+  "minimumAndroidVersion": "8.0",
+  "repositoryUrl": "https://github.com/OWNER/REPO",
+  "githubRepo": "OWNER/REPO",
+  "screenshots": [
+    "assets/apps/my-app/screen-1.png",
+    { "src": "assets/apps/my-app/screen-2.png", "alt": { "ar": "الشاشة الرئيسية", "en": "Home screen" } }
+  ],
+  "features": [
+    { "ar": "ميزة أولى", "en": "First feature" },
+    { "ar": "ميزة ثانية", "en": "Second feature" }
+  ],
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-01",
+      "changelog": { "ar": ["أول إصدار"], "en": ["First release"] },
+      "apkUrl": "https://github.com/OWNER/REPO/releases/download/v1.0.0/my-app-1.0.0.apk",
+      "releaseUrl": "https://github.com/OWNER/REPO/releases/tag/v1.0.0",
+      "fileSize": "8.4 MB"
+    }
+  ]
+}
+```
+
+**الحقول:**
+
+| الحقل | المعنى |
+|---|---|
+| `id` | معرّف فريد بحروف إنجليزية صغيرة وشرطات. يظهر في الرابط `app.html?id=my-app` |
+| `status` | `published` منشور · `coming-soon` قريباً · `placeholder` بطاقة مؤقتة. غير المنشور لا يظهر له زر تحميل ولا يدخل في الإصدارات |
+| `featured` | `true` ليظهر في «تطبيقات مميزة» على الرئيسية (أول 3) |
+| `icon` | مسار نسبي أو رابط https. إن تُرك `null` يظهر الحرف الأول من الاسم |
+| `currentVersion` | اختياري. إن لم يُذكر يُؤخذ من أحدث إصدار |
+| `repositoryUrl` | رابط المستودع (اختياري، يظهر زر «عرض المستودع») |
+| `githubRepo` | اختياري: `OWNER/REPO` لمستودع **عام**. يجلب الموقع الإصدارات من GitHub Releases تلقائياً ويدمجها |
+| `releases` | قائمة الإصدارات. تُرتَّب تلقائياً من الأحدث إلى الأقدم حسب التاريخ |
+| `changelog` | قائمة بالعربية والإنجليزية، أو نص Markdown عادي |
+| `fileSize` | نص مثل `"8.4 MB"` أو رقم بالبايت |
+
+> لا تضع بيانات غير حقيقية. التطبيق الذي لم تكتمل بياناته اجعله `"status": "placeholder"`.
+
+---
+
+## نشر إصدار APK جديد
+
+ملفات APK **لا تُرفع إلى هذا المستودع** أبداً؛ مكانها GitHub Releases في مستودع التطبيق.
+
+1. في مستودع التطبيق على GitHub: **Releases → Draft a new release**.
+2. أنشئ وسماً (tag) مثل `v1.1.0`، واكتب التغييرات، وأرفق ملف `.apk`، ثم **Publish release**.
+3. في صفحة الإصدار اضغط مطولاً على ملف APK وانسخ الرابط. يكون بالشكل:
+   `https://github.com/OWNER/REPO/releases/download/v1.1.0/app.apk`
+4. أضف الإصدار **في أول** قائمة `releases` للتطبيق في `data/apps.json`:
+
+```json
+{
+  "version": "1.1.0",
+  "date": "2026-12-20",
+  "changelog": { "ar": ["إصلاح مشكلة…"], "en": ["Fixed …"] },
+  "apkUrl": "https://github.com/OWNER/REPO/releases/download/v1.1.0/app.apk",
+  "releaseUrl": "https://github.com/OWNER/REPO/releases/tag/v1.1.0",
+  "fileSize": "8.6 MB"
+}
+```
+
+5. احفظ (Commit) على `main`. يُنشر الموقع تلقائياً خلال دقيقة أو دقيقتين.
+
+**طريقة أسرع (للمستودعات العامة):** إن وضعت `"githubRepo": "OWNER/REPO"` في بيانات التطبيق، فسيقرأ الموقع الإصدارات المنشورة على GitHub مباشرة ويعرضها مع رابط APK وحجمه، دون تعديل `apps.json`. الإصدارات المكتوبة يدوياً في `apps.json` لها الأولوية (لأنها ثنائية اللغة)، وما ينقصها يُكمَل من GitHub. هذه الميزة تعمل فقط إذا كان مستودع التطبيق عاماً.
+
+---
+
+## تعديل بيانات تطبيق
+
+- عدّل الحقل المطلوب في `data/apps.json` (النص العربي في `"ar"` والإنجليزي في `"en"`).
+- لنقل تطبيق من «قيد الإعداد» إلى «منشور»: غيّر `"status"` إلى `"published"` وأضف إصداراً واحداً على الأقل.
+- روابط التواصل في `data/site.json` (أضف بريداً بصيغة `"url": "mailto:you@example.com"` و `"type": "email"`).
+- نصوص الواجهة (القوائم والأزرار وصفحة «عن المختبر») في `assets/js/i18n.js`.
+
+### من الهاتف
+افتح الملف على github.com، اضغط أيقونة القلم ✏️، عدّل، ثم **Commit changes** على `main`. تابع النشر من تبويب **Actions**.
+إذا فشل الفحص (علامة ❌) فالسبب غالباً فاصلة ناقصة أو زائدة في JSON؛ افتح سجل خطوة «Validate data» لترى الخطأ بالتحديد. الموقع المنشور لا يتغيّر حتى يُصلح الخطأ.
+
+---
+
+## النشر (GitHub Pages)
+
+الإعداد لمرة واحدة:
+
+1. **Settings → General → Danger Zone → Change visibility → Public**
+   (GitHub Pages على الحساب المجاني يتطلب مستودعاً عاماً).
+2. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. ادمج التغييرات إلى `main`. سيعمل سير العمل «Deploy to GitHub Pages» تلقائياً.
+
+سير العمل يفحص البيانات أولاً (`scripts/validate-data.mjs`)، ثم ينشر الملفات العامة فقط.
+
+**عن الرابط:** مستودع باسم `talatayt-lab` داخل الحساب `alwaldkbyr-wq` يُنشر على
+`https://alwaldkbyr-wq.github.io/talatayt-lab/`.
+الرابط `https://talatayt-lab.github.io/` يتطلب حساباً أو منظمة على GitHub باسم `talatayt-lab` ومستودعاً باسم `talatayt-lab.github.io`.
+كل روابط الموقع نسبية، فينتقل كما هو. عند النقل: غيّر `<base href>` في `404.html` إلى `/`، وحدّث الروابط المطلقة في `robots.txt` و`sitemap.xml` و`data/site.json` وأوسمة `canonical`/`og` في صفحات HTML.
+
+---
+
+## التشغيل محلياً
+
+```bash
+python3 -m http.server 8000
+# ثم افتح http://localhost:8000
+node scripts/validate-data.mjs   # فحص البيانات
+```
+
+(يجب تشغيل خادم؛ فتح الملفات مباشرة بـ file:// يمنع قراءة ملفات JSON.)
+
+---
+
+## English summary
+
+Official static website of TALATAYT LAB (HTML/CSS/vanilla JS, no build step, no backend). Bilingual AR (RTL) / EN (LTR) with saved preference, light/dark theme, app catalogue with search & filters, app detail pages, release history with direct APK downloads from GitHub Releases, and optional live sync from public GitHub Releases. Edit `data/apps.json` to add apps and releases; pushes to `main` are validated and deployed to GitHub Pages by `.github/workflows/pages.yml`.

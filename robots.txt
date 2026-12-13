@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alwaldkbyr-wq.github.io/talatayt-lab/sitemap.xml
