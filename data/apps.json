@@ -469,7 +469,57 @@
       "currentVersion": null,
       "repositoryUrl": null,
       "githubRepo": "alwaldkbyr-wq/talatayt-lab",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "src": "assets/apps/al-tallah/screen-1.webp",
+          "alt": {
+            "ar": "شاشة البداية",
+            "en": "Splash screen"
+          }
+        },
+        {
+          "src": "assets/apps/al-tallah/screen-2.webp",
+          "alt": {
+            "ar": "الرئيسية: تابع المشاهدة وآخر الإضافات",
+            "en": "Home: continue watching and recently added"
+          }
+        },
+        {
+          "src": "assets/apps/al-tallah/screen-3.webp",
+          "alt": {
+            "ar": "الفيديو",
+            "en": "Videos"
+          }
+        },
+        {
+          "src": "assets/apps/al-tallah/screen-4.webp",
+          "alt": {
+            "ar": "الموسيقى",
+            "en": "Music"
+          }
+        },
+        {
+          "src": "assets/apps/al-tallah/screen-5.webp",
+          "alt": {
+            "ar": "مكتبتي",
+            "en": "My library"
+          }
+        },
+        {
+          "src": "assets/apps/al-tallah/screen-6.webp",
+          "alt": {
+            "ar": "قيد التشغيل",
+            "en": "Now playing"
+          }
+        },
+        {
+          "src": "assets/apps/al-tallah/screen-7.webp",
+          "alt": {
+            "ar": "مشغّل الفيديو",
+            "en": "Video player"
+          }
+        }
+      ],
       "features": [
         {
           "ar": "تشغيل الفيديو والموسيقى من ذاكرة الهاتف دون إنترنت",
