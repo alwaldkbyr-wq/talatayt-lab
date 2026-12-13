@@ -89,6 +89,7 @@ window.TL_I18N = {
     "app.downloadHint": "يُحمَّل الملف من GitHub Releases. قد تحتاج إلى السماح بالتثبيت من مصادر غير معروفة في إعدادات أندرويد.",
     "app.unknown": "غير محدد",
     "app.home": "الرئيسية",
+    "app.titleSuffix": "تطبيق أندرويد من TALATAYT LAB",
 
     "rel.title": "الإصدارات — TALATAYT LAB",
     "rel.desc": "سجل إصدارات تطبيقات TALATAYT LAB: رقم الإصدار، التاريخ، التغييرات، وروابط تحميل APK.",
@@ -241,6 +242,7 @@ window.TL_I18N = {
     "app.downloadHint": "The file downloads from GitHub Releases. You may need to allow installs from unknown sources in Android settings.",
     "app.unknown": "Not specified",
     "app.home": "Home",
+    "app.titleSuffix": "Android app by TALATAYT LAB",
 
     "rel.title": "Releases — TALATAYT LAB",
     "rel.desc": "Release history of TALATAYT LAB apps: version, date, changes, and APK download links.",

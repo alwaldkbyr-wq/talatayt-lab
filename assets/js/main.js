@@ -12,6 +12,10 @@
   var root = document.documentElement;
   var body = document.body;
   var PAGE = body.getAttribute("data-page") || "";
+  // Set by scripts/build-site.mjs on the deployed site: every page has a fixed language and
+  // its own URL (Arabic at the root, English under en/), and apps have pages at apps/<id>/.
+  var BUILT = root.hasAttribute("data-built");
+  var LOCK = root.getAttribute("data-lang-lock") || "";
   var state = { lang: root.getAttribute("lang") === "en" ? "en" : "ar", apps: null, site: null, error: false };
 
   /* ---------------- Icons ---------------- */
@@ -439,7 +443,9 @@
   pages.app = function () {
     var main = $("#app-root");
     if (!state.apps) { if (state.error) main.innerHTML = '<div class="container section">' + errorState() + "</div>"; return; }
-    var app = findApp(qs("id"));
+    var fixedId = body.getAttribute("data-app-id");
+    var app = findApp(fixedId || qs("id"));
+    if (app && BUILT && !fixedId) { location.replace(pageHref("apps/" + encodeURIComponent(app.id) + "/")); return; }
     if (!app) {
       setMeta(t("app.notFound") + " — TALATAYT LAB");
       setRobots("noindex");
@@ -447,8 +453,8 @@
       return;
     }
     var name = L(app.name), rel = app.latest;
-    setMeta(name + " — TALATAYT LAB", L(app.tagline) || L(app.description));
-    setRobots(app.isPublished ? "index,follow" : "noindex");
+    setMeta(name + " — " + t("app.titleSuffix"), L(app.description) || L(app.tagline));
+    setRobots("index,follow");
 
     var specs = [
       ["app.version", app.currentVersion ? '<span class="ver">v' + esc(app.currentVersion) + "</span>" : esc(t("app.unknown"))],
@@ -621,7 +627,38 @@
     revealAll();
   }
 
+  /* ---------------- Language-specific URLs (built site only) ---------------- */
+  function pageHref(path) { return (LOCK === "en" ? "en/" : "") + (path === "./" ? "" : path) || "./"; }
+  var PAGE_LINK = /^(\.\/|index\.html|apps\.html|releases\.html|about\.html|contact\.html|app\.html\?id=[^&#]+)((?:[?#].*)?)$/;
+  function fixLinks(scope) {
+    if (!BUILT || !scope.querySelectorAll) return;
+    var list = scope.tagName === "A" ? [scope] : $$("a[href]", scope);
+    list.forEach(function (a) {
+      if (a.hasAttribute("data-fixed")) return;
+      var m = PAGE_LINK.exec(a.getAttribute("href"));
+      if (!m) return;
+      var path = m[1], rest = m[2];
+      if (path.indexOf("app.html?id=") === 0) { path = "apps/" + path.slice(12) + "/"; rest = ""; }
+      a.setAttribute("href", pageHref(path) + rest);
+      a.setAttribute("data-fixed", "");
+    });
+  }
+  if (BUILT && window.MutationObserver) {
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) fixLinks(n); }); });
+    }).observe(body, { childList: true, subtree: true });
+  }
+  function alternateHref(lang) {
+    var l = $('link[rel="alternate"][hreflang="' + lang + '"]');
+    return l ? l.getAttribute("href") : "";
+  }
+
   function setLang(lang) {
+    if (LOCK) {
+      try { localStorage.setItem("tl-lang", lang); } catch (e) {}
+      var alt = alternateHref(lang);
+      if (alt) { location.href = alt + location.search + location.hash; return; }
+    }
     state.lang = lang;
     try { localStorage.setItem("tl-lang", lang); } catch (e) {}
     root.setAttribute("lang", lang);
@@ -689,7 +726,7 @@
     if (hdr) hdr.classList.toggle("is-scrolled", window.scrollY > 4);
   }, { passive: true });
   window.addEventListener("storage", function (e) {
-    if (e.key === "tl-lang" && (e.newValue === "ar" || e.newValue === "en") && e.newValue !== state.lang) setLang(e.newValue);
+    if (!LOCK && e.key === "tl-lang" && (e.newValue === "ar" || e.newValue === "en") && e.newValue !== state.lang) setLang(e.newValue);
     if (e.key === "tl-theme" && (e.newValue === "light" || e.newValue === "dark")) setTheme(e.newValue);
   });
 
@@ -697,6 +734,7 @@
   var NEEDS_DATA = { home: 1, apps: 1, app: 1, releases: 1, contact: 1 };
   function boot() {
     renderAll(true);
+    fixLinks(body);
     if (!NEEDS_DATA[PAGE]) {
       getJSON("data/site.json").then(function (s) { state.site = s; renderFooter(); }).catch(function () {});
       return;

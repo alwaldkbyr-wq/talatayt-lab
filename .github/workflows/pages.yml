@@ -4,6 +4,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily rebuild so new GitHub Releases also appear in the pages and the sitemap
+  schedule:
+    - cron: "40 4 * * *"
+  # ...and right after APKs are mirrored into this repository's Releases
+  workflow_run:
+    workflows: ["Mirror APKs from private app repos"]
+    types: [completed]
 
 permissions:
   contents: read
@@ -32,11 +39,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Prepare site folder
-        run: |
-          mkdir -p _site
-          cp -r index.html apps.html app.html releases.html about.html contact.html 404.html \
-                robots.txt sitemap.xml site.webmanifest assets data _site/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build site (pages, per-app pages, sitemap, robots.txt)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/build-site.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
