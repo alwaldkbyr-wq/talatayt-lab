@@ -20,6 +20,10 @@
 
   /* ---------------- Icons ---------------- */
   var I = {
+    telegram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3.5 2.5 11l6.5 2.4L11.4 20l3.4-4.2 5.2 4.2 1.5-16.5z"/><path d="m9 13.4 8.5-6.4"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4.5"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M14 21v-7.5h3l.5-3.5H14V8.2c0-1 .4-1.7 1.8-1.7H17.6V3.3A20 20 0 0 0 15 3.1c-2.6 0-4.4 1.6-4.4 4.5V10H7.6v3.5h3V21z"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.6 2.2 4.6 5 4.8"/></svg>',
     logo: '<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" stroke="currentColor" stroke-width="2"/><rect x="8" y="8.5" width="16" height="3" rx="1.5" fill="currentColor"/><rect x="8" y="14.5" width="11" height="3" rx="1.5" fill="currentColor"/><rect x="8" y="20.5" width="6" height="3" rx="1.5" fill="currentColor"/></svg>',
     sun: '<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>',
     moon: '<svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>',
@@ -536,13 +540,28 @@
 
   pages.contact = function () {
     var el = $("#contact-root");
-    var list = ((state.site && state.site.contacts) || []).filter(function (c) { return isSafeUrl(c.url) || /^mailto:/i.test(c.url || ""); });
-    if (!list.length) { el.innerHTML = '<p class="notice info">' + I.info + "<span>" + esc(t("contact.none")) + "</span></p>"; return; }
-    el.innerHTML = '<div class="contact-grid">' + list.map(function (c) {
-      var ic = c.type === "github" ? I.github : c.type === "email" ? I.mail : I.link;
-      var ext = /^https:/i.test(c.url) ? ' target="_blank" rel="noopener"' : "";
-      return '<a class="contact-card reveal" href="' + esc(c.url) + '"' + ext + '><span class="ci">' + ic + "</span><span><strong>" + esc(L(c.label)) + "</strong><small>" + esc(c.value || c.url) + "</small></span></a>";
-    }).join("") + "</div>";
+    var site = state.site || {};
+    var list = (site.contacts || []).filter(function (c) { return isSafeUrl(c.url) || /^mailto:/i.test(c.url || ""); });
+    var icon = function (c) { return I[c.type] || (c.type === "email" ? I.mail : I.link); };
+    var html = "";
+    var o = site.owner;
+    if (o && (o.name || o.bio)) {
+      html += '<div class="owner-card reveal"><h2>' + esc(L(o.name)) + "</h2><p>" + esc(L(o.bio)) + "</p></div>";
+    }
+    var follow = list.filter(function (c) { return c.follow && isSafeUrl(c.url); });
+    if (follow.length) {
+      html += '<h2 class="contact-sub">' + esc(t("contact.follow")) + '</h2><div class="follow-row">' + follow.map(function (c) {
+        return '<a class="btn btn-ghost follow-btn follow-' + esc(c.type) + '" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + icon(c) + "<span>" + esc(L(c.label)) + "</span></a>";
+      }).join("") + "</div>";
+    }
+    var direct = list.filter(function (c) { return !c.follow; });
+    if (direct.length) {
+      html += '<h2 class="contact-sub">' + esc(t("contact.reach")) + '</h2><div class="contact-grid">' + direct.map(function (c) {
+        var ext = /^https:/i.test(c.url) ? ' target="_blank" rel="noopener"' : "";
+        return '<a class="contact-card reveal" href="' + esc(c.url) + '"' + ext + '><span class="ci">' + icon(c) + "</span><span><strong>" + esc(L(c.label)) + "</strong><small>" + esc(c.value || c.url) + "</small></span></a>";
+      }).join("") + "</div>";
+    }
+    el.innerHTML = html || '<p class="notice info">' + I.info + "<span>" + esc(t("contact.none")) + "</span></p>";
   };
 
   /* ---------------- SEO helpers ---------------- */

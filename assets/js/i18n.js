@@ -134,6 +134,8 @@ window.TL_I18N = {
     "contact.heading": "تواصل معنا",
     "contact.lead": "القنوات الرسمية المتاحة حالياً للتواصل مع TALATAYT LAB.",
     "contact.none": "لا توجد قنوات تواصل منشورة بعد.",
+    "contact.follow": "تابعني",
+    "contact.reach": "راسلني",
     "contact.issues": "للإبلاغ عن مشكلة في تطبيق، استخدم صفحة Issues في مستودع التطبيق على GitHub عندما يكون متاحاً.",
 
     "nf.title": "الصفحة غير موجودة — TALATAYT LAB",
@@ -287,6 +289,8 @@ window.TL_I18N = {
     "contact.heading": "Get in touch",
     "contact.lead": "The official channels currently available to reach TALATAYT LAB.",
     "contact.none": "No contact channels have been published yet.",
+    "contact.follow": "Follow me",
+    "contact.reach": "Reach me",
     "contact.issues": "To report a problem with an app, use the Issues page of the app's GitHub repository when available.",
 
     "nf.title": "Page not found — TALATAYT LAB",

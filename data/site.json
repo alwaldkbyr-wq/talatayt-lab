@@ -1,11 +1,63 @@
 {
   "siteUrl": "https://alwaldkbyr-wq.github.io/talatayt-lab/",
+  "owner": {
+    "name": {
+      "ar": "حارث تلاتيت",
+      "en": "Hareth Talatayt"
+    },
+    "bio": {
+      "ar": "أنا حارث تلاتيت، طالب علم وقارئ للقرآن الكريم، شغوف بالتقنية وتطوير التطبيقات. أبني تطبيقات نافعة للمسلمين وللناس عامة، وأستعمل الذكاء الاصطناعي في كل مراحل العمل لأحقق منه أقصى فائدة.",
+      "en": "I'm Hareth Talatayt, a student of Islamic knowledge and a Quran reciter with a passion for technology and app development. I build useful apps for Muslims and for everyone, and I use artificial intelligence at every stage of the work to get the most out of it."
+    }
+  },
   "contacts": [
     {
+      "type": "telegram",
+      "label": {
+        "ar": "تيليجرام",
+        "en": "Telegram"
+      },
+      "value": "@talatayt",
+      "url": "https://t.me/talatayt"
+    },
+    {
       "type": "github",
-      "label": { "ar": "GitHub", "en": "GitHub" },
+      "label": {
+        "ar": "GitHub",
+        "en": "GitHub"
+      },
       "value": "github.com/alwaldkbyr-wq",
       "url": "https://github.com/alwaldkbyr-wq"
+    },
+    {
+      "type": "youtube",
+      "follow": true,
+      "label": {
+        "ar": "يوتيوب",
+        "en": "YouTube"
+      },
+      "value": "@talatayt20",
+      "url": "https://youtube.com/@talatayt20"
+    },
+    {
+      "type": "facebook",
+      "follow": true,
+      "label": {
+        "ar": "فيسبوك",
+        "en": "Facebook"
+      },
+      "value": "facebook.com",
+      "url": "https://www.facebook.com/share/1A6aKN5r9L/"
+    },
+    {
+      "type": "tiktok",
+      "follow": true,
+      "label": {
+        "ar": "تيك توك",
+        "en": "TikTok"
+      },
+      "value": "@hareth_talatayt",
+      "url": "https://www.tiktok.com/@hareth_talatayt"
     }
   ]
 }

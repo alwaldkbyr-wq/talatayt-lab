@@ -525,3 +525,14 @@ html[dir="rtl"] .select { background-position: left 16px center; }
 html[lang="ar"] .eyebrow, html[lang="ar"] .footer-col h3 { font-family: var(--font-ar); letter-spacing: 0; text-transform: none; font-size: 13.5px; }
 .detail-top > *, .detail-body > *, .grid-apps > *, .release > *, .split > * { min-width: 0; }
 .detail-body { grid-template-columns: minmax(0, 1fr); }
+
+/* Contact: owner bio and follow buttons */
+.owner-card { padding: 26px; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--line); margin-bottom: 8px; }
+.owner-card h2 { margin: 0 0 10px; font-size: 1.35rem; }
+.owner-card p { margin: 0; color: var(--muted); line-height: 1.9; max-width: 70ch; }
+.contact-sub { font-size: 1.05rem; margin: 30px 0 14px; }
+.follow-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.follow-btn svg { width: 20px; height: 20px; }
+.follow-youtube:hover { color: #e62117; border-color: #e62117; }
+.follow-facebook:hover { color: #1877f2; border-color: #1877f2; }
+.follow-tiktok:hover { color: #ee1d52; border-color: #ee1d52; }
