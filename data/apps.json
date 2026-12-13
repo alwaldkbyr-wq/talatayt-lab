@@ -4,7 +4,6 @@
       "id": "tashaghart",
       "status": "published",
       "featured": true,
-      "hidden": true,
       "name": {
         "ar": "تَشَغَرْتْ",
         "en": "Tashaghart"
@@ -61,7 +60,7 @@
               "First release."
             ]
           },
-          "apkUrl": "https://github.com/alwaldkbyr-wq/talatayt-lab/releases/download/tashaghart-v1.0/Tashaghart-1.0.apk",
+          "apkUrl": "https://github.com/alwaldkbyr-wq/talatayt-lab/releases/download/tashaghart-v1.0/Tashaghart.4.apk",
           "releaseUrl": "https://github.com/alwaldkbyr-wq/talatayt-lab/releases/tag/tashaghart-v1.0",
           "fileSize": 267217,
           "downloads": [
@@ -70,7 +69,7 @@
                 "ar": "النسخة الأصلية",
                 "en": "Original version"
               },
-              "apkUrl": "https://github.com/alwaldkbyr-wq/talatayt-lab/releases/download/tashaghart-v1.0/Tashaghart-1.0.apk",
+              "apkUrl": "https://github.com/alwaldkbyr-wq/talatayt-lab/releases/download/tashaghart-v1.0/Tashaghart.4.apk",
               "fileSize": 267217
             },
             {
@@ -78,7 +77,7 @@
                 "ar": "النسخة العربية",
                 "en": "Arabic version"
               },
-              "apkUrl": "https://github.com/alwaldkbyr-wq/talatayt-lab/releases/download/tashaghart-v1.0/Tashaghart-1.0-arabic.apk",
+              "apkUrl": "https://github.com/alwaldkbyr-wq/talatayt-lab/releases/download/tashaghart-v1.0/Tashaghart-arabic.apk",
               "fileSize": 267217
             }
           ]
