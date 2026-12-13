@@ -145,7 +145,50 @@
       "minimumAndroidVersion": "8.0",
       "repositoryUrl": null,
       "githubRepo": "alwaldkbyr-wq/talatayt-lab",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "src": "assets/apps/al-sahour/screen-1.webp",
+          "alt": {
+            "ar": "شاشة البداية",
+            "en": "Splash screen"
+          }
+        },
+        {
+          "src": "assets/apps/al-sahour/screen-2.webp",
+          "alt": {
+            "ar": "الرئيسية: ساعة الصلوات والتاريخ بالتقاويم",
+            "en": "Home: prayer clock and dates in every calendar"
+          }
+        },
+        {
+          "src": "assets/apps/al-sahour/screen-3.webp",
+          "alt": {
+            "ar": "التقويم: الميلادي والهجري واليولياني والهجري الشمسي",
+            "en": "Calendar: Gregorian, Hijri, Julian and Solar Hijri"
+          }
+        },
+        {
+          "src": "assets/apps/al-sahour/screen-4.webp",
+          "alt": {
+            "ar": "مواقيت الصلاة والصلاة القادمة",
+            "en": "Prayer times and the next prayer"
+          }
+        },
+        {
+          "src": "assets/apps/al-sahour/screen-5.webp",
+          "alt": {
+            "ar": "السماء: الشمس والقمر والنجوم",
+            "en": "Sky: sun, moon and stars"
+          }
+        },
+        {
+          "src": "assets/apps/al-sahour/screen-6.webp",
+          "alt": {
+            "ar": "الأدوات: الصلاة والوقت والرحلات",
+            "en": "Tools: prayer, time and travel"
+          }
+        }
+      ],
       "features": [
         {
           "ar": "أربعة تقاويم: الميلادي، واليولياني، والهجري القمري (أم القرى أو الحساب المدني مع التعديل ±2)، والهجري الشمسي",
