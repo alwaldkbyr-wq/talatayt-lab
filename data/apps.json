@@ -25,7 +25,43 @@
       "minimumAndroidVersion": "5.0",
       "repositoryUrl": null,
       "githubRepo": null,
-      "screenshots": [],
+      "screenshots": [
+        {
+          "src": "assets/apps/tashaghart/screen-1.webp",
+          "alt": {
+            "ar": "شاشة البداية",
+            "en": "Splash screen"
+          }
+        },
+        {
+          "src": "assets/apps/tashaghart/screen-2.webp",
+          "alt": {
+            "ar": "وقع الاختيار على الضحية",
+            "en": "The victim is picked"
+          }
+        },
+        {
+          "src": "assets/apps/tashaghart/screen-3.webp",
+          "alt": {
+            "ar": "«مبروك يا منحوس!»",
+            "en": "\"Congrats, unlucky one!\""
+          }
+        },
+        {
+          "src": "assets/apps/tashaghart/screen-4.webp",
+          "alt": {
+            "ar": "إصبعان ينتظران القرعة",
+            "en": "Two fingers waiting for the draw"
+          }
+        },
+        {
+          "src": "assets/apps/tashaghart/screen-5.webp",
+          "alt": {
+            "ar": "من يهرب قبل الحسم يُفضح",
+            "en": "Running away before the pick gets you shamed"
+          }
+        }
+      ],
       "features": [
         {
           "ar": "قرعة بأصابع عدة أشخاص على شاشة واحدة",
