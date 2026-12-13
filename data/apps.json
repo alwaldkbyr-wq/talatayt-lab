@@ -44,8 +44,8 @@
           "en": "Works offline and asks for no permissions"
         },
         {
-          "ar": "نسختان: الأصلية والعربية",
-          "en": "Two versions: original and Arabic"
+          "ar": "نسختان: تدكصهك والعربية",
+          "en": "Two versions: Tadaksahak and Arabic"
         }
       ],
       "releases": [
@@ -66,8 +66,8 @@
           "downloads": [
             {
               "label": {
-                "ar": "النسخة الأصلية",
-                "en": "Original version"
+                "ar": "نسخة تدكصهك",
+                "en": "Tadaksahak version"
               },
               "apkUrl": "https://github.com/alwaldkbyr-wq/talatayt-lab/releases/download/tashaghart-v1.0/Tashaghart.4.apk",
               "fileSize": 267217
