@@ -37,6 +37,7 @@ if (data) {
     }
     if (a.repositoryUrl && !isHttps(a.repositoryUrl)) errors.push(`${where}: repositoryUrl must be https`);
     if (a.githubRepo && !/^[\w.-]+\/[\w.-]+$/.test(a.githubRepo)) errors.push(`${where}: githubRepo must look like "owner/repo"`);
+    if (a.githubTagPrefix && !/^[a-z0-9][a-z0-9-]*-v$/.test(a.githubTagPrefix)) errors.push(`${where}: githubTagPrefix must look like "my-app-v"`);
     const versions = new Set();
     for (const [j, r] of (a.releases || []).entries()) {
       const rw = `${where} release[${j}]`;

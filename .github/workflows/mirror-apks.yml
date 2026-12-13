@@ -1,0 +1,55 @@
+name: Mirror APKs from private app repos
+
+# Copies the latest APK of each app listed in data/mirror.json from its private
+# repository into this repository's public Releases, so visitors can download it.
+# Each app names a secret (APPS_READ_TOKEN, SAHOUR_READ_TOKEN) holding a fine-grained
+# token with read-only "Contents" access to that app repository. Nothing is ever committed.
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mirror-apks
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mirror latest releases
+        env:
+          APPS_READ_TOKEN: ${{ secrets.APPS_READ_TOKEN }}
+          SAHOUR_READ_TOKEN: ${{ secrets.SAHOUR_READ_TOKEN }}
+          DST_TOKEN: ${{ github.token }}
+          DST_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          jq -c '.apps[]' data/mirror.json | while read -r app; do
+            id=$(jq -r .id <<<"$app"); repo=$(jq -r .repo <<<"$app"); pre=$(jq -r .includePrerelease <<<"$app")
+            secret=$(jq -r '.secret // "APPS_READ_TOKEN"' <<<"$app")
+            SRC_TOKEN="${!secret:-}"
+            # Without the secret, still works while the source repo is public.
+            [ -z "$SRC_TOKEN" ] && { echo "::notice::$id: secret $secret not set, using the workflow token"; SRC_TOKEN="$DST_TOKEN"; }
+            echo "== $id ($repo)"
+            rel=$(GH_TOKEN="$SRC_TOKEN" gh api "repos/$repo/releases?per_page=30" \
+              --jq "[.[] | select(.draft|not) | select($pre or (.prerelease|not)) | select(any(.assets[]; .name|endswith(\".apk\")))][0]" || true)
+            if [ -z "$rel" ] || [ "$rel" = "null" ]; then echo "::warning::$id: no release with an APK (or no access)"; continue; fi
+            src_tag=$(jq -r .tag_name <<<"$rel")
+            version=$(sed -E 's/^v//; s/[-_.]build[-_.]?[0-9]+$//' <<<"$src_tag")
+            tag="$id-v$version"
+            if GH_TOKEN="$DST_TOKEN" gh release view "$tag" -R "$DST_REPO" >/dev/null 2>&1; then echo "already mirrored: $tag"; continue; fi
+            dir=$(mktemp -d)
+            GH_TOKEN="$SRC_TOKEN" gh release download "$src_tag" -R "$repo" -p "*.apk" -D "$dir"
+            jq -r '.body // ""' <<<"$rel" > "$dir/notes.md"
+            flags=()
+            [ "$(jq -r .prerelease <<<"$rel")" = "true" ] && flags+=(--prerelease)
+            GH_TOKEN="$DST_TOKEN" gh release create "$tag" "$dir"/*.apk -R "$DST_REPO" \
+              --title "$id $version" --notes-file "$dir/notes.md" --latest=false "${flags[@]}"
+            echo "mirrored $src_tag -> $tag"
+          done

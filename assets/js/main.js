@@ -99,16 +99,26 @@
   }
 
   // Optional: merge releases published on a PUBLIC GitHub repo ("githubRepo": "owner/repo").
-  function fetchGithubReleases(repo) {
+  // "prefix" (optional) keeps only tags starting with it, e.g. "al-tallah-v" for APKs
+  // mirrored into the site repository from a private app repository.
+  function fetchGithubReleases(repo, prefix) {
     if (!/^[\w.-]+\/[\w.-]+$/.test(repo || "")) return Promise.resolve([]);
-    var key = "tl-gh-" + repo;
+    prefix = prefix || "";
+    var pick = function (list) {
+      return list.filter(function (r) { return !prefix || (r.tag || "").indexOf(prefix) === 0; }).map(function (r) {
+        var x = Object.assign({}, r);
+        if (prefix) x.version = cleanVersion(x.tag.slice(prefix.length)).replace(/[-_.]build[-_.]?\d+$/i, "");
+        return x;
+      });
+    };
+    var key = "tl-gh2-" + repo;
     try {
       var c = JSON.parse(sessionStorage.getItem(key) || "null");
-      if (c && Date.now() - c.t < 10 * 60 * 1000) return Promise.resolve(c.d);
+      if (c && Date.now() - c.t < 10 * 60 * 1000) return Promise.resolve(pick(c.d));
     } catch (e) {}
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 6000);
-    return fetch("https://api.github.com/repos/" + repo + "/releases?per_page=50", {
+    return fetch("https://api.github.com/repos/" + repo + "/releases?per_page=100", {
       headers: { Accept: "application/vnd.github+json" }, signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
       clearTimeout(timer);
@@ -117,6 +127,7 @@
         if (!apk) return null; // data-only releases (no APK) are not app versions
         return {
           // "v2.10.0-build-71" -> "2.10.0" so it merges with the version written in apps.json
+          tag: r.tag_name,
           version: cleanVersion(r.tag_name).replace(/[-_.]build[-_.]?\d+$/i, ""),
           date: (r.published_at || "").slice(0, 10),
           changelog: r.body || "",
@@ -127,7 +138,7 @@
         };
       }).filter(Boolean);
       try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: out })); } catch (e) {}
-      return out;
+      return pick(out);
     }).catch(function () { clearTimeout(timer); return []; });
   }
 
@@ -176,7 +187,7 @@
       var raw = (res[0] && res[0].apps) || [];
       return Promise.all(raw.map(function (a) {
         if (!a.githubRepo || a.status === "placeholder") return Promise.resolve(a);
-        return fetchGithubReleases(a.githubRepo).then(function (gh) {
+        return fetchGithubReleases(a.githubRepo, a.githubTagPrefix).then(function (gh) {
           var copy = Object.assign({}, a);
           copy.releases = mergeReleases((a.releases || []).map(function (r) { return Object.assign({}, r); }), gh);
           return copy;

@@ -1,0 +1,29 @@
+{
+  "_comment": "Apps whose APKs live in PRIVATE repos. .github/workflows/mirror-apks.yml copies each one's latest release APK into this repo's public Releases with the tag <id>-v<version>. 'secret' names the GitHub Actions secret holding a read-only token for that repo's owner.",
+  "apps": [
+    {
+      "id": "al-sahour",
+      "repo": "alwaldkbyr-wq/Kotlin-Android-Projects",
+      "includePrerelease": false,
+      "secret": "SAHOUR_READ_TOKEN"
+    },
+    {
+      "id": "al-tallah",
+      "repo": "harethtalatayt3-hue/Al-tallah",
+      "includePrerelease": true,
+      "secret": "APPS_READ_TOKEN"
+    },
+    {
+      "id": "alshikh-baboon",
+      "repo": "harethtalatayt3-hue/Alshikh-baboon",
+      "includePrerelease": false,
+      "secret": "APPS_READ_TOKEN"
+    },
+    {
+      "id": "alshikh-mukhtar",
+      "repo": "harethtalatayt3-hue/Alshikh-Mukhtar",
+      "includePrerelease": false,
+      "secret": "APPS_READ_TOKEN"
+    }
+  ]
+}

@@ -23,8 +23,8 @@
       },
       "platform": "Android",
       "minimumAndroidVersion": "8.0",
-      "repositoryUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects",
-      "githubRepo": "alwaldkbyr-wq/Kotlin-Android-Projects",
+      "repositoryUrl": null,
+      "githubRepo": "alwaldkbyr-wq/talatayt-lab",
       "screenshots": [],
       "features": [
         {
@@ -71,10 +71,7 @@
             "en": [
               "Glass widgets: prayer, Hijri date and today"
             ]
-          },
-          "apkUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/download/v2.10.0-build-71/AlSahour-v2.10.0.apk",
-          "releaseUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/tag/v2.10.0-build-71",
-          "fileSize": 3245781
+          }
         },
         {
           "version": "2.9.1",
@@ -86,10 +83,7 @@
             "en": [
               "Fixed location detection on budget phones: all providers together and a longer timeout"
             ]
-          },
-          "apkUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/download/v2.9.1-build-70/AlSahour-v2.9.1.apk",
-          "releaseUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/tag/v2.9.1-build-70",
-          "fileSize": 3225441
+          }
         },
         {
           "version": "2.9.0",
@@ -103,10 +97,7 @@
               "Prayer and time tools",
               "Crescent-sighting guidance"
             ]
-          },
-          "apkUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/download/v2.9.0-build-69/AlSahour-v2.9.0.apk",
-          "releaseUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/tag/v2.9.0-build-69",
-          "fileSize": 3225441
+          }
         },
         {
           "version": "2.8.0",
@@ -118,10 +109,7 @@
             "en": [
               "Offline desert and emergency section"
             ]
-          },
-          "apkUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/download/v2.8.0-build-67/AlSahour-v2.8.0.apk",
-          "releaseUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/tag/v2.8.0-build-67",
-          "fileSize": 3159449
+          }
         },
         {
           "version": "2.7.1",
@@ -133,10 +121,7 @@
             "en": [
               "Large-screen support: centred content with a limited width, and suitably sized bars and panels"
             ]
-          },
-          "apkUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/download/v2.7.1-build-65/AlSahour-v2.7.1.apk",
-          "releaseUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/tag/v2.7.1-build-65",
-          "fileSize": 3061149
+          }
         },
         {
           "version": "2.7.0",
@@ -148,12 +133,10 @@
             "en": [
               "Al-Sahour: the app fully rebuilt with sun-and-moon calendar features"
             ]
-          },
-          "apkUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/download/v2.7.0-build-64/AlSahour-v2.7.0.apk",
-          "releaseUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/tag/v2.7.0-build-64",
-          "fileSize": 3061145
+          }
         }
-      ]
+      ],
+      "githubTagPrefix": "al-sahour-v"
     },
     {
       "id": "meezan-alshier",
@@ -298,7 +281,7 @@
     },
     {
       "id": "al-tallah",
-      "status": "coming-soon",
+      "status": "published",
       "featured": false,
       "name": {
         "ar": "التلّة",
@@ -319,9 +302,9 @@
       },
       "platform": "Android",
       "minimumAndroidVersion": "8.0",
-      "currentVersion": "0.8.2",
+      "currentVersion": null,
       "repositoryUrl": null,
-      "githubRepo": null,
+      "githubRepo": "alwaldkbyr-wq/talatayt-lab",
       "screenshots": [],
       "features": [
         {
@@ -341,11 +324,12 @@
           "en": "Glass interface with saved themes"
         }
       ],
-      "releases": []
+      "releases": [],
+      "githubTagPrefix": "al-tallah-v"
     },
     {
       "id": "alshikh-baboon",
-      "status": "coming-soon",
+      "status": "published",
       "featured": false,
       "name": {
         "ar": "دروس الشيخ بابُ",
@@ -366,9 +350,9 @@
       },
       "platform": "Android",
       "minimumAndroidVersion": "8.0",
-      "currentVersion": "0.7.18",
+      "currentVersion": null,
       "repositoryUrl": null,
-      "githubRepo": null,
+      "githubRepo": "alwaldkbyr-wq/talatayt-lab",
       "screenshots": [],
       "features": [
         {
@@ -384,11 +368,12 @@
           "en": "Supervisors upload recordings from their phones to Archive.org"
         }
       ],
-      "releases": []
+      "releases": [],
+      "githubTagPrefix": "alshikh-baboon-v"
     },
     {
       "id": "alshikh-mukhtar",
-      "status": "coming-soon",
+      "status": "published",
       "featured": false,
       "name": {
         "ar": "دروس الشيخ مختار",
@@ -409,9 +394,9 @@
       },
       "platform": "Android",
       "minimumAndroidVersion": "8.0",
-      "currentVersion": "1.0.4",
+      "currentVersion": null,
       "repositoryUrl": null,
-      "githubRepo": null,
+      "githubRepo": "alwaldkbyr-wq/talatayt-lab",
       "screenshots": [],
       "features": [
         {
@@ -423,7 +408,8 @@
           "en": "Download lessons for offline listening"
         }
       ],
-      "releases": []
+      "releases": [],
+      "githubTagPrefix": "alshikh-mukhtar-v"
     },
     {
       "id": "my-tabeah",
