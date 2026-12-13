@@ -154,6 +154,499 @@
           "fileSize": 3061145
         }
       ]
+    },
+    {
+      "id": "meezan-alshier",
+      "status": "published",
+      "featured": true,
+      "name": {
+        "ar": "ميزان الشعر",
+        "en": "Meezan Alshier"
+      },
+      "tagline": {
+        "ar": "تطبيق أندرويد لوزن الشعر العربي وصناعته",
+        "en": "An Android app for weighing and composing Arabic poetry"
+      },
+      "description": {
+        "ar": "يزن الشعر العربي على بحور الخليل الستة عشر، ويكشف الكسر، ويفحص القافية، ويشكّل الأبيات، ويعين على نظم القصائد. المرجع العلمي: «ميزان الذهب في صناعة شعر العرب» للسيد أحمد الهاشمي.",
+        "en": "Weighs Arabic poetry against the sixteen classical meters of al-Khalil, detects broken metre, checks rhyme, adds diacritics and helps compose poems. Scholarly reference: \"Mizan al-Dhahab fi Sina'at Shi'r al-'Arab\" by al-Sayyid Ahmad al-Hashimi."
+      },
+      "icon": null,
+      "category": {
+        "ar": "أدب وشعر",
+        "en": "Literature & poetry"
+      },
+      "platform": "Android",
+      "minimumAndroidVersion": null,
+      "currentVersion": null,
+      "repositoryUrl": "https://github.com/harethtalatayt3-hue/meezan-alshier",
+      "githubRepo": null,
+      "screenshots": [],
+      "features": [
+        {
+          "ar": "يزن البيت على بحور الخليل الستة عشر، ويبيّن تفعيلاته وزحافاته وعلله، ويكشف الكسر",
+          "en": "Weighs a verse on the sixteen meters, showing its feet, variations and defects, and detects broken metre"
+        },
+        {
+          "ar": "يفحص القصيدة كلها: البحر، والروي، وعيوب القافية، ويعرف الأرجوزة المزدوجة",
+          "en": "Checks a whole poem: meter, rhyme letter and rhyme faults, and recognises the paired rajaz"
+        },
+        {
+          "ar": "يشكّل الأبيات تلقائياً بما يوافق الوزن، ويترك للشاعر تصحيح ما يشاء",
+          "en": "Adds diacritics automatically to fit the meter, leaving the poet free to correct them"
+        },
+        {
+          "ar": "يعين على نظم القصيدة شطراً شطراً، ويدلّ على ما بقي من الوزن أثناء الكتابة",
+          "en": "Helps compose a poem hemistich by hemistich, showing what remains of the meter while typing"
+        },
+        {
+          "ar": "يحفظ القصائد في ديوان على الجهاز، ويصدّرها صورةً أو ملف PDF",
+          "en": "Keeps poems in an on-device collection and exports them as an image or PDF"
+        },
+        {
+          "ar": "يزامن الديوان — إن شاء المستخدم — مع حسابه في Google Drive",
+          "en": "Optionally syncs the collection with the user's own Google Drive"
+        }
+      ],
+      "releases": [
+        {
+          "version": "0.8.0",
+          "date": "2026-12-10",
+          "changelog": {
+            "ar": [
+              "ثمانية خطوط جديدة للأبيات: شهرزاد، ونوتو نسخ، ولطيف، وميرزا، وعارف رقعة، وريم كوفي، والمسيري، ورقّاص.",
+              "اختيار خط الأبيات من الإعدادات، ومن معاينة التصدير لصفحة القصيدة.",
+              "سبع خلفيات جديدة لتصدير القصيدة.",
+              "صورة من المعرض خلفيةً للقصيدة المصدَّرة، مع تعتيم قابل للضبط."
+            ],
+            "en": [
+              "Eight new verse fonts: Scheherazade, Noto Naskh, Lateef, Mirza, Aref Ruqaa, Reem Kufi, El Messiri and Rakkas.",
+              "Choose the verse font in settings and in the poem export preview.",
+              "Seven new backgrounds for exporting a poem.",
+              "A gallery photo as the exported poem's background, with adjustable dimming."
+            ]
+          },
+          "apkUrl": "https://harethtalatayt3-hue.github.io/meezan-alshier/releases/meezan-alshier-0.8.0.apk",
+          "fileSize": 15135144
+        },
+        {
+          "version": "0.7.0",
+          "date": "2026-11-20",
+          "changelog": {
+            "ar": [
+              "أول إصدار منشور على صفحة التطبيق."
+            ],
+            "en": [
+              "First version published on the app's page."
+            ]
+          },
+          "apkUrl": "https://harethtalatayt3-hue.github.io/meezan-alshier/releases/meezan-alshier-0.7.0.apk",
+          "fileSize": 14315680
+        }
+      ]
+    },
+    {
+      "id": "dar-al-hadith",
+      "status": "coming-soon",
+      "featured": false,
+      "name": {
+        "ar": "دار الحديث الشريف",
+        "en": "Dar Al-Hadith Al-Sharif"
+      },
+      "tagline": {
+        "ar": "تطبيق إدارة مدرسة قرآنية يعمل دون إنترنت",
+        "en": "A Quran school management app that works offline"
+      },
+      "description": {
+        "ar": "تطبيق أندرويد لإدارة مدرسة «دار الحديث الشريف» للقرآن الكريم والعلوم الشرعية: الحلقات والطلاب والمعلمون، والسجلات اليومية، ودفتر المعلم، والاختبارات، والتقارير PDF. يعمل دون إنترنت مع مزامنة سحابية اختيارية بين أجهزة الإدارة.",
+        "en": "An Android app for managing the \"Dar Al-Hadith Al-Sharif\" school for the Holy Quran and Islamic sciences: circles, students and teachers, daily records, the teacher's notebook, exams and PDF reports. It works offline with optional cloud sync between staff devices."
+      },
+      "icon": "assets/apps/dar-al-hadith/icon.png",
+      "category": {
+        "ar": "تعليم وإدارة",
+        "en": "Education & management"
+      },
+      "platform": "Android",
+      "minimumAndroidVersion": "8.0",
+      "currentVersion": "1.0.137",
+      "repositoryUrl": null,
+      "githubRepo": null,
+      "screenshots": [],
+      "features": [
+        {
+          "ar": "إدارة الحلقات والطلاب والمعلمين ومشرفي الحلقات",
+          "en": "Manage circles, students, teachers and circle supervisors"
+        },
+        {
+          "ar": "السجلات اليومية: حضور المعلمين، والمبيت، والمناوبة، والغياب، والمخالفات، والزيارات، والحالات الصحية، والصيانة",
+          "en": "Daily records: teacher attendance, overnight stay, night duty, absences, violations, visits, health cases and maintenance"
+        },
+        {
+          "ar": "دفتر المعلم: الحفظ والمراجعة اليومية بالسورة والآية مع التقدير",
+          "en": "Teacher's notebook: daily memorisation and revision by surah and ayah, with grades"
+        },
+        {
+          "ar": "الاختبارات وتوليد الأسئلة من المصحف، والتقارير PDF",
+          "en": "Exams with questions generated from the Mushaf, and PDF reports"
+        },
+        {
+          "ar": "مزامنة سحابية متعددة الأجهزة مع حسابات بصلاحيات مختلفة",
+          "en": "Multi-device cloud sync with accounts of different roles"
+        }
+      ],
+      "releases": []
+    },
+    {
+      "id": "al-tallah",
+      "status": "coming-soon",
+      "featured": false,
+      "name": {
+        "ar": "التلّة",
+        "en": "Al-Tallah"
+      },
+      "tagline": {
+        "ar": "مشغّل فيديو وموسيقى يعمل دون إنترنت",
+        "en": "An offline video and music player"
+      },
+      "description": {
+        "ar": "مشغّل فيديو وموسيقى لأندرويد، يعمل دون إنترنت، بواجهة عربية من اليمين لليسار وتصميم «Liquid Glass».",
+        "en": "A video and music player for Android that works offline, with an Arabic right-to-left interface and a \"Liquid Glass\" design."
+      },
+      "icon": "assets/apps/al-tallah/icon.png",
+      "category": {
+        "ar": "وسائط",
+        "en": "Media"
+      },
+      "platform": "Android",
+      "minimumAndroidVersion": "8.0",
+      "currentVersion": "0.8.2",
+      "repositoryUrl": null,
+      "githubRepo": null,
+      "screenshots": [],
+      "features": [
+        {
+          "ar": "تشغيل الفيديو والموسيقى من ذاكرة الهاتف دون إنترنت",
+          "en": "Plays video and music from the phone's storage, offline"
+        },
+        {
+          "ar": "مكتبة وسائط مع مجلدات مخفية وحفظ حالة المشاهدة",
+          "en": "Media library with hidden folders and saved playback state"
+        },
+        {
+          "ar": "بحث عربي ضبابي في الوسائط",
+          "en": "Fuzzy Arabic search across media"
+        },
+        {
+          "ar": "واجهة زجاجية بسمات محفوظة",
+          "en": "Glass interface with saved themes"
+        }
+      ],
+      "releases": []
+    },
+    {
+      "id": "alshikh-baboon",
+      "status": "coming-soon",
+      "featured": false,
+      "name": {
+        "ar": "دروس الشيخ بابُ",
+        "en": "Sheikh Baboo's Lessons"
+      },
+      "tagline": {
+        "ar": "دروس صوتية للاستماع والتنزيل دون إنترنت",
+        "en": "Audio lessons to stream and download for offline listening"
+      },
+      "description": {
+        "ar": "تطبيق أندرويد لتخزين دروس الشيخ بابُ الصوتية والاستماع إليها، مع التنزيل للاستماع دون إنترنت. يتصفحه أي شخص دون تسجيل، ويديره عدة مشرفين.",
+        "en": "An Android app that stores Sheikh Baboo's audio lessons for listening, with downloads for offline listening. Anyone can browse it without signing in, and several supervisors manage it."
+      },
+      "icon": "assets/apps/alshikh-baboon/icon.png",
+      "category": {
+        "ar": "دروس صوتية",
+        "en": "Audio lessons"
+      },
+      "platform": "Android",
+      "minimumAndroidVersion": "8.0",
+      "currentVersion": "0.7.18",
+      "repositoryUrl": null,
+      "githubRepo": null,
+      "screenshots": [],
+      "features": [
+        {
+          "ar": "تشغيل في الخلفية مع التحكم من الإشعار وشاشة القفل، وسرعة من 0.75 إلى 2×، والاستئناف من آخر موضع",
+          "en": "Background playback with notification and lock-screen controls, 0.75–2× speed, and resume from the last position"
+        },
+        {
+          "ar": "تنزيل درس أو عدة دروس أو قائمة كاملة للاستماع دون إنترنت",
+          "en": "Download one lesson, several, or a whole list for offline listening"
+        },
+        {
+          "ar": "المشرفون يرفعون التسجيلات من هواتفهم إلى Archive.org",
+          "en": "Supervisors upload recordings from their phones to Archive.org"
+        }
+      ],
+      "releases": []
+    },
+    {
+      "id": "alshikh-mukhtar",
+      "status": "coming-soon",
+      "featured": false,
+      "name": {
+        "ar": "دروس الشيخ مختار",
+        "en": "Sheikh Mukhtar's Lessons"
+      },
+      "tagline": {
+        "ar": "دروس الشيخ مختار بن حمّادَ الشنقيطي الصوتية",
+        "en": "Audio lessons of Sheikh Mukhtar bin Hammad al-Shinqiti"
+      },
+      "description": {
+        "ar": "تطبيق أندرويد للاستماع إلى دروس الشيخ مختار بن حمّادَ الشنقيطي وتنزيلها للاستماع دون إنترنت.",
+        "en": "An Android app for listening to the lessons of Sheikh Mukhtar bin Hammad al-Shinqiti and downloading them for offline listening."
+      },
+      "icon": "assets/apps/alshikh-mukhtar/icon.png",
+      "category": {
+        "ar": "دروس صوتية",
+        "en": "Audio lessons"
+      },
+      "platform": "Android",
+      "minimumAndroidVersion": "8.0",
+      "currentVersion": "1.0.4",
+      "repositoryUrl": null,
+      "githubRepo": null,
+      "screenshots": [],
+      "features": [
+        {
+          "ar": "الاستماع إلى الدروس مع التشغيل في الخلفية",
+          "en": "Listen to lessons with background playback"
+        },
+        {
+          "ar": "تنزيل الدروس للاستماع دون إنترنت",
+          "en": "Download lessons for offline listening"
+        }
+      ],
+      "releases": []
+    },
+    {
+      "id": "my-tabeah",
+      "status": "coming-soon",
+      "featured": false,
+      "name": {
+        "ar": "ماي طابعة",
+        "en": "My Tabeah"
+      },
+      "tagline": {
+        "ar": "إدارة الطابعات وتشخيصها وصيانتها والطباعة",
+        "en": "Manage, diagnose, maintain and print to printers"
+      },
+      "description": {
+        "ar": "تطبيق أندرويد عربي أولاً لإدارة الطابعات وتشخيصها وصيانتها والطباعة، يبدأ بطابعات Canon وأولها imageRUNNER 2930i. لا يعرض أي قيمة للطابعة ما لم تأتِ من استجابة فعلية من الجهاز.",
+        "en": "An Arabic-first Android app to manage, diagnose, maintain and print to printers, starting with Canon printers, first the imageRUNNER 2930i. It never shows a printer value unless it comes from a real response from the device."
+      },
+      "icon": "assets/apps/my-tabeah/icon.png",
+      "category": {
+        "ar": "أدوات",
+        "en": "Tools"
+      },
+      "platform": "Android",
+      "minimumAndroidVersion": "9.0",
+      "currentVersion": "0.6.0",
+      "repositoryUrl": null,
+      "githubRepo": null,
+      "screenshots": [],
+      "features": [
+        {
+          "ar": "البحث عن الطابعات في الشبكة والاتصال بها",
+          "en": "Find printers on the network and connect to them"
+        },
+        {
+          "ar": "قراءة حالة الطابعة والحبر والأدراج والأخطاء عبر IPP وSNMP",
+          "en": "Read printer status, toner, trays and errors over IPP and SNMP"
+        },
+        {
+          "ar": "الطباعة التلقائية من «فتح باستخدام» و«مشاركة» لملفات PDF",
+          "en": "Auto-print PDFs from \"Open with\" and \"Share\""
+        },
+        {
+          "ar": "تشخيص المشكلات الشائعة ودليل صيانة بالعربية، وسجل الطباعة",
+          "en": "Arabic troubleshooting and maintenance guide, and a print log"
+        }
+      ],
+      "releases": []
+    },
+    {
+      "id": "macro-talatayt",
+      "status": "coming-soon",
+      "featured": false,
+      "name": {
+        "ar": "Macro Talatayt",
+        "en": "Macro Talatayt"
+      },
+      "tagline": {
+        "ar": "منصة أتمتة لأندرويد تعمل دون إنترنت",
+        "en": "An offline-first automation platform for Android"
+      },
+      "description": {
+        "ar": "يجعل هاتفك يستجيب للأحداث بوحدات ماكرو: مشغّلات ← شروط ← إجراءات. كل البيانات تبقى على الجهاز، بلا حساب ولا خدمة سحابية.",
+        "en": "Lets your phone react to events with macros: triggers → conditions → actions. All data stays on the device, with no account or cloud service."
+      },
+      "icon": "assets/apps/macro-talatayt/icon.png",
+      "category": {
+        "ar": "أتمتة",
+        "en": "Automation"
+      },
+      "platform": "Android",
+      "minimumAndroidVersion": "8.0",
+      "currentVersion": "1.0.0",
+      "repositoryUrl": null,
+      "githubRepo": null,
+      "screenshots": [],
+      "features": [
+        {
+          "ar": "محرك أتمتة: مشغّلات متعددة، وشروط AND/OR/NOT، وإجراءات متتابعة، وشرط وتكرار",
+          "en": "Automation engine: multiple triggers, AND/OR/NOT conditions, sequential actions, if/else and loops"
+        },
+        {
+          "ar": "مشغّلات الشاحن والشاشة والوقت، وقيود نافذة الوقت ويوم الأسبوع",
+          "en": "Charger, screen and time triggers, plus time-window and day-of-week constraints"
+        },
+        {
+          "ar": "سجل التنفيذ ولوحة تعرض ما يعمل فعلاً",
+          "en": "Execution history and a dashboard showing what really runs"
+        }
+      ],
+      "releases": []
+    },
+    {
+      "id": "tank-battle-arena",
+      "status": "coming-soon",
+      "featured": false,
+      "name": {
+        "ar": "Tank Battle Arena",
+        "en": "Tank Battle Arena"
+      },
+      "tagline": {
+        "ar": "لعبة معارك دبابات ثنائية الأبعاد",
+        "en": "A 2D tank battle game"
+      },
+      "description": {
+        "ar": "لعبة معارك دبابات ثنائية الأبعاد بمنظور علوي وأسلوب كرتوني لأندرويد، مبنية بمحرك Godot 4.",
+        "en": "A top-down, cartoon-style 2D tank battle game for Android, built with the Godot 4 engine."
+      },
+      "icon": "assets/apps/tank-battle-arena/icon.png",
+      "category": {
+        "ar": "ألعاب",
+        "en": "Games"
+      },
+      "platform": "Android",
+      "minimumAndroidVersion": null,
+      "currentVersion": "2.2.0",
+      "repositoryUrl": null,
+      "githubRepo": null,
+      "screenshots": [],
+      "features": [
+        {
+          "ar": "قتال ضد ذكاء اصطناعي",
+          "en": "Combat against AI opponents"
+        },
+        {
+          "ar": "لعب جماعي محلي",
+          "en": "Local multiplayer"
+        },
+        {
+          "ar": "خرائط ومباريات ونظام تقدّم",
+          "en": "Maps, matches and a progression system"
+        }
+      ],
+      "releases": []
+    },
+    {
+      "id": "quran-quiz-keeper",
+      "status": "coming-soon",
+      "featured": false,
+      "name": {
+        "ar": "أداة الاختبارات الفصلية",
+        "en": "Quarterly Exams Tool"
+      },
+      "tagline": {
+        "ar": "أداة اختبارات حفظ القرآن الكريم",
+        "en": "A Quran memorisation exam tool"
+      },
+      "description": {
+        "ar": "أداة لإجراء اختبارات حفظ القرآن الكريم الفصلية وتسجيل نتائجها. نُقل منطقها لاحقاً إلى تطبيق «دار الحديث الشريف».",
+        "en": "A tool for running quarterly Quran memorisation exams and recording their results. Its logic was later moved into the \"Dar Al-Hadith Al-Sharif\" app."
+      },
+      "icon": "assets/apps/quran-quiz-keeper/icon.png",
+      "category": {
+        "ar": "تعليم",
+        "en": "Education"
+      },
+      "platform": "Android",
+      "minimumAndroidVersion": null,
+      "currentVersion": "2.1.0",
+      "repositoryUrl": null,
+      "githubRepo": null,
+      "screenshots": [],
+      "features": [],
+      "releases": []
+    },
+    {
+      "id": "elduon",
+      "status": "coming-soon",
+      "featured": false,
+      "name": {
+        "ar": "إدارة البوتيكي",
+        "en": "Boutique Manager"
+      },
+      "tagline": {
+        "ar": "إدارة متجر تجزئة دون اتصال أولاً",
+        "en": "Offline-first retail shop management"
+      },
+      "description": {
+        "ar": "تطبيق أندرويد لإدارة متجر تجزئة يعمل دون اتصال أولاً. ما زال في مرحلته الأولى من التطوير.",
+        "en": "An offline-first Android app for managing a retail shop. It is still in its first development phase."
+      },
+      "icon": "assets/apps/elduon/icon.png",
+      "category": {
+        "ar": "أعمال",
+        "en": "Business"
+      },
+      "platform": "Android",
+      "minimumAndroidVersion": "8.0",
+      "currentVersion": null,
+      "repositoryUrl": null,
+      "githubRepo": null,
+      "screenshots": [],
+      "features": [],
+      "releases": []
+    },
+    {
+      "id": "alfaq-tasmee",
+      "status": "coming-soon",
+      "featured": false,
+      "name": {
+        "ar": "ألفق للتسميع",
+        "en": "Alfaq Recitation"
+      },
+      "tagline": {
+        "ar": "يستمع إلى تسميعك للقرآن ويراجعه كلمة كلمة",
+        "en": "Listens to your Quran recitation and checks it word by word"
+      },
+      "description": {
+        "ar": "تطبيق أندرويد يستمع إلى المستخدم وهو يسمّع القرآن الكريم من حفظه (حفص عن عاصم) ويراجع التسميع كلمة كلمة: الكلمات المحذوفة والمبدلة والمزيدة والمكررة. ما زال في مرحلة التجربة والقياس، ولا تُدّعى له دقة بعد.",
+        "en": "An Android app that listens while the user recites the Holy Quran from memory (Hafs 'an 'Asim) and checks it word by word: omitted, substituted, added and repeated words. It is still in testing and measurement, and no accuracy is claimed yet."
+      },
+      "icon": "assets/apps/alfaq-tasmee/icon.png",
+      "category": {
+        "ar": "القرآن الكريم",
+        "en": "Quran"
+      },
+      "platform": "Android",
+      "minimumAndroidVersion": "8.0",
+      "currentVersion": "0.8.2",
+      "repositoryUrl": null,
+      "githubRepo": null,
+      "screenshots": [],
+      "features": [],
+      "releases": []
     }
   ]
 }
