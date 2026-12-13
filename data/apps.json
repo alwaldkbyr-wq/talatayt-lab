@@ -327,7 +327,50 @@
       "currentVersion": null,
       "repositoryUrl": "https://github.com/harethtalatayt3-hue/meezan-alshier",
       "githubRepo": null,
-      "screenshots": [],
+      "screenshots": [
+        {
+          "src": "assets/apps/meezan-alshier/screen-1.webp",
+          "alt": {
+            "ar": "شاشة البداية",
+            "en": "Splash screen"
+          }
+        },
+        {
+          "src": "assets/apps/meezan-alshier/screen-2.webp",
+          "alt": {
+            "ar": "الميزان: اكتب البيت يُوزن لك على بحور الخليل",
+            "en": "The scale: write a verse to weigh it on al-Khalil's meters"
+          }
+        },
+        {
+          "src": "assets/apps/meezan-alshier/screen-3.webp",
+          "alt": {
+            "ar": "الديوان: القصائد المحفوظة على الجهاز",
+            "en": "The diwan: poems saved on the device"
+          }
+        },
+        {
+          "src": "assets/apps/meezan-alshier/screen-4.webp",
+          "alt": {
+            "ar": "الصناعة: نظم القصيدة شطراً شطراً على البحر المختار",
+            "en": "Composing: write a poem hemistich by hemistich on the chosen meter"
+          }
+        },
+        {
+          "src": "assets/apps/meezan-alshier/screen-5.webp",
+          "alt": {
+            "ar": "البحور الستة عشر",
+            "en": "The sixteen meters"
+          }
+        },
+        {
+          "src": "assets/apps/meezan-alshier/screen-6.webp",
+          "alt": {
+            "ar": "معاينة تصدير القصيدة",
+            "en": "Poem export preview"
+          }
+        }
+      ],
       "features": [
         {
           "ar": "يزن البيت على بحور الخليل الستة عشر، ويبيّن تفعيلاته وزحافاته وعلله، ويكشف الكسر",
