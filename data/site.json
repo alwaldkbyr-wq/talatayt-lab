@@ -1,0 +1,11 @@
+{
+  "siteUrl": "https://alwaldkbyr-wq.github.io/talatayt-lab/",
+  "contacts": [
+    {
+      "type": "github",
+      "label": { "ar": "GitHub", "en": "GitHub" },
+      "value": "github.com/alwaldkbyr-wq",
+      "url": "https://github.com/alwaldkbyr-wq"
+    }
+  ]
+}
