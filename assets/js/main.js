@@ -114,8 +114,10 @@
       clearTimeout(timer);
       var out = (list || []).filter(function (r) { return !r.draft; }).map(function (r) {
         var apk = (r.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); })[0];
+        if (!apk) return null; // data-only releases (no APK) are not app versions
         return {
-          version: cleanVersion(r.tag_name),
+          // "v2.10.0-build-71" -> "2.10.0" so it merges with the version written in apps.json
+          version: cleanVersion(r.tag_name).replace(/[-_.]build[-_.]?\d+$/i, ""),
           date: (r.published_at || "").slice(0, 10),
           changelog: r.body || "",
           apkUrl: apk ? apk.browser_download_url : null,
@@ -123,7 +125,7 @@
           releaseUrl: r.html_url,
           prerelease: !!r.prerelease
         };
-      });
+      }).filter(Boolean);
       try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: out })); } catch (e) {}
       return out;
     }).catch(function () { clearTimeout(timer); return []; });
@@ -471,7 +473,7 @@
     main.innerHTML =
       '<section class="detail-hero"><div class="container">' +
         '<nav class="breadcrumb" aria-label="breadcrumb"><a href="./">' + esc(t("app.home")) + '</a><span class="sep">/</span><a href="apps.html">' + esc(t("nav.apps")) + '</a><span class="sep">/</span><span aria-current="page">' + esc(name) + "</span></nav>" +
-        (app.isPublished ? "" : '<p class="notice" role="note" style="margin-bottom:24px">' + I.info + "<span>" + esc(t("app.placeholderNote")) + "</span></p>") +
+        (app.isPublished ? "" : '<p class="notice" role="note" style="margin-bottom:24px">' + I.info + "<span>" + esc(t(app.status === "coming-soon" ? "app.comingSoonNote" : "app.placeholderNote")) + "</span></p>") +
         '<div class="detail-top"><div>' +
           '<div class="detail-id">' + iconHTML(app, "lg") + "<div><h1>" + esc(name) + "</h1>" +
           (L(app.tagline) ? '<p class="tagline">' + esc(L(app.tagline)) + "</p>" : "") +

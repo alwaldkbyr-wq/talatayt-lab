@@ -1,25 +1,159 @@
 {
   "apps": [
     {
-      "id": "upcoming-app",
-      "status": "placeholder",
+      "id": "al-sahour",
+      "status": "published",
       "featured": true,
-      "name": { "ar": "تطبيق قادم", "en": "Upcoming app" },
-      "tagline": { "ar": "بيانات هذا التطبيق لم تُنشر بعد", "en": "Details for this app are not published yet" },
-      "description": {
-        "ar": "هذه بطاقة مؤقتة توضّح مكان ظهور التطبيق القادم. استبدلها ببيانات تطبيق حقيقي من ملف data/apps.json.",
-        "en": "This is a placeholder card showing where an upcoming app will appear. Replace it with a real app's data in data/apps.json."
+      "name": {
+        "ar": "الساهور",
+        "en": "Al-Sahour"
       },
-      "icon": null,
-      "category": { "ar": "قيد الإعداد", "en": "In preparation" },
+      "tagline": {
+        "ar": "تقويم فلكي إسلامي يعمل كاملاً دون إنترنت",
+        "en": "An Islamic astronomical calendar that works fully offline"
+      },
+      "description": {
+        "ar": "تقويم فلكي إسلامي عربي لأندرويد بواجهة زجاجية عصرية بطابع فلكي. «الساهور» اسم من أسماء القمر. يعمل كاملاً دون إنترنت: كل الحسابات على الهاتف بخوارزميات Jean Meeus، والخرائط مرسومة من بيانات Natural Earth المدمجة. التاريخ الهجري المعروض حسابي، وتقارير رؤية الهلال تنبؤات فلكية فقط.",
+        "en": "An Arabic Islamic astronomical calendar for Android with a modern glass interface and an astronomical look. \"Al-Sahour\" is one of the Arabic names of the moon. It works fully offline: every calculation runs on the phone using Jean Meeus's algorithms, and the maps are drawn from bundled Natural Earth data. The Hijri date shown is calculated, and crescent-visibility reports are astronomical predictions only."
+      },
+      "icon": "assets/apps/al-sahour/icon.png",
+      "category": {
+        "ar": "تقويم وفلك",
+        "en": "Calendar & astronomy"
+      },
       "platform": "Android",
-      "minimumAndroidVersion": null,
-      "currentVersion": null,
-      "repositoryUrl": null,
-      "githubRepo": null,
+      "minimumAndroidVersion": "8.0",
+      "repositoryUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects",
+      "githubRepo": "alwaldkbyr-wq/Kotlin-Android-Projects",
       "screenshots": [],
-      "features": [],
-      "releases": []
+      "features": [
+        {
+          "ar": "أربعة تقاويم: الميلادي، واليولياني، والهجري القمري (أم القرى أو الحساب المدني مع التعديل ±2)، والهجري الشمسي",
+          "en": "Four calendars: Gregorian, Julian, Hijri lunar (Umm al-Qura or civil with ±2 adjustment) and Solar Hijri"
+        },
+        {
+          "ar": "مواقيت الصلاة بـ15 طريقة حساب منها الطريقة الجزائرية، مع تنبيهات لكل صلاة",
+          "en": "Prayer times with 15 calculation methods, including the Algerian method, with an alert for each prayer"
+        },
+        {
+          "ar": "القبلة على الخريطة وبالبوصلة ثنائية وثلاثية الأبعاد، مع أيام تعامد الشمس على الكعبة",
+          "en": "Qibla on the map and with a 2D/3D compass, plus the days the sun is directly over the Kaaba"
+        },
+        {
+          "ar": "الشروق والغروب للشمس والقمر، وأوقات الشفق، وطول الليل والنهار، وثلث الليل الأخير",
+          "en": "Sun and moon rise and set, twilight times, day and night length, and the last third of the night"
+        },
+        {
+          "ar": "أطوار القمر وعمره وإضاءته، ومنازل القمر الثمانية والعشرون والأنواء",
+          "en": "Moon phases, age and illumination, the 28 lunar mansions and the anwa'"
+        },
+        {
+          "ar": "رؤية الهلال بمعياري يالوب وعودة مع خريطة رؤية عالمية، والكسوف والخسوف",
+          "en": "Crescent visibility by the Yallop and Odeh criteria with a world visibility map, plus solar and lunar eclipses"
+        },
+        {
+          "ar": "خرائط الليل والنهار والمناطق الزمنية والمجال المغناطيسي، وخريطة السماء، وكرة سماوية ثلاثية الأبعاد",
+          "en": "Day/night, time-zone and magnetic-field maps, a sky chart and an interactive 3D celestial sphere"
+        },
+        {
+          "ar": "ودجات للشاشة الرئيسية، وتصدير الجداول إلى PDF وCSV والطباعة والمشاركة",
+          "en": "Home-screen widgets, and export of tables to PDF and CSV, printing and sharing"
+        }
+      ],
+      "releases": [
+        {
+          "version": "2.10.0",
+          "date": "2026-11-22",
+          "changelog": {
+            "ar": [
+              "ودجات زجاجية: الصلاة، والتاريخ الهجري، واليوم"
+            ],
+            "en": [
+              "Glass widgets: prayer, Hijri date and today"
+            ]
+          },
+          "apkUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/download/v2.10.0-build-71/AlSahour-v2.10.0.apk",
+          "releaseUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/tag/v2.10.0-build-71",
+          "fileSize": 3245781
+        },
+        {
+          "version": "2.9.1",
+          "date": "2026-11-20",
+          "changelog": {
+            "ar": [
+              "إصلاح تحديد الموقع في الهواتف الاقتصادية: كل المزوّدات معاً ومهلة أطول"
+            ],
+            "en": [
+              "Fixed location detection on budget phones: all providers together and a longer timeout"
+            ]
+          },
+          "apkUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/download/v2.9.1-build-70/AlSahour-v2.9.1.apk",
+          "releaseUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/tag/v2.9.1-build-70",
+          "fileSize": 3225441
+        },
+        {
+          "version": "2.9.0",
+          "date": "2026-11-17",
+          "changelog": {
+            "ar": [
+              "أدوات الصلاة والوقت",
+              "إرشادات رصد الهلال"
+            ],
+            "en": [
+              "Prayer and time tools",
+              "Crescent-sighting guidance"
+            ]
+          },
+          "apkUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/download/v2.9.0-build-69/AlSahour-v2.9.0.apk",
+          "releaseUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/tag/v2.9.0-build-69",
+          "fileSize": 3225441
+        },
+        {
+          "version": "2.8.0",
+          "date": "2026-11-16",
+          "changelog": {
+            "ar": [
+              "قسم الصحراء والطوارئ دون إنترنت"
+            ],
+            "en": [
+              "Offline desert and emergency section"
+            ]
+          },
+          "apkUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/download/v2.8.0-build-67/AlSahour-v2.8.0.apk",
+          "releaseUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/tag/v2.8.0-build-67",
+          "fileSize": 3159449
+        },
+        {
+          "version": "2.7.1",
+          "date": "2026-11-15",
+          "changelog": {
+            "ar": [
+              "تكيّف مع الشاشات الكبيرة: محتوى متوسط بعرض محدود وشريط ولوحات بعرض مناسب"
+            ],
+            "en": [
+              "Large-screen support: centred content with a limited width, and suitably sized bars and panels"
+            ]
+          },
+          "apkUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/download/v2.7.1-build-65/AlSahour-v2.7.1.apk",
+          "releaseUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/tag/v2.7.1-build-65",
+          "fileSize": 3061149
+        },
+        {
+          "version": "2.7.0",
+          "date": "2026-11-15",
+          "changelog": {
+            "ar": [
+              "الساهور: إعادة بناء التطبيق كاملاً بمزايا تقويم الشمس والقمر"
+            ],
+            "en": [
+              "Al-Sahour: the app fully rebuilt with sun-and-moon calendar features"
+            ]
+          },
+          "apkUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/download/v2.7.0-build-64/AlSahour-v2.7.0.apk",
+          "releaseUrl": "https://github.com/alwaldkbyr-wq/Kotlin-Android-Projects/releases/tag/v2.7.0-build-64",
+          "fileSize": 3061145
+        }
+      ]
     }
   ]
 }
