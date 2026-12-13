@@ -261,6 +261,18 @@
     return '<span class="badge badge-warn"><span class="dot"></span>' + esc(t(key)) + "</span>";
   }
 
+  // A release may offer several APK variants: "downloads": [{ "label": {ar,en}, "apkUrl": "…", "fileSize": … }]
+  function downloadBtns(app, rel, cls) {
+    var list = rel && Array.isArray(rel.downloads) ? rel.downloads.filter(function (d) { return isApkUrl(d.apkUrl); }) : [];
+    if (!app.isPublished || list.length < 2) return downloadBtn(app, rel, cls);
+    return list.map(function (d, i) {
+      var r = Object.assign({}, rel, { apkUrl: d.apkUrl });
+      var c = i === 0 ? cls : cls.replace("btn-primary", "btn-ghost");
+      return downloadBtn(app, r, c).replace("<span>" + esc(t("app.download")) + "</span>",
+        "<span>" + esc(t("app.download")) + " — " + esc(L(d.label)) + (d.fileSize ? " (" + esc(fmtSize(d.fileSize)) + ")" : "") + "</span>");
+    }).join("");
+  }
+
   function downloadBtn(app, rel, cls) {
     cls = cls || "btn btn-primary";
     if (app.isPublished && rel && isApkUrl(rel.apkUrl)) {
@@ -473,7 +485,7 @@
 
     var box = '<aside class="download-box" aria-label="' + esc(t("app.download")) + '"><ul class="spec">' +
       specs.map(function (s) { return "<li><span>" + esc(t(s[0])) + "</span><b>" + s[1] + "</b></li>"; }).join("") + "</ul>" +
-      downloadBtn(app, rel, "btn btn-primary btn-block") +
+      downloadBtns(app, rel, "btn btn-primary btn-block") +
       (isSafeUrl(app.repositoryUrl) ? '<a class="btn btn-ghost btn-block" href="' + esc(app.repositoryUrl) + '" target="_blank" rel="noopener">' + I.github + "<span>" + esc(t("app.viewSource")) + "</span></a>" : "") +
       '<p class="download-hint">' + esc(app.isPublished && rel && isApkUrl(rel.apkUrl) ? t("app.downloadHint") : t("app.noRelease")) + "</p></aside>";
 

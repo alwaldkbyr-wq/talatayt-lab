@@ -1,6 +1,91 @@
 {
   "apps": [
     {
+      "id": "tashaghart",
+      "status": "published",
+      "featured": true,
+      "hidden": true,
+      "name": {
+        "ar": "تَشَغَرْتْ",
+        "en": "Tashaghart"
+      },
+      "tagline": {
+        "ar": "قرعة ساخرة بالأصابع",
+        "en": "A playful finger-pick lottery"
+      },
+      "description": {
+        "ar": "«تَشَغَرْتْ» تطبيق قرعة ساخر بالأصابع. يضع كل واحد إصبعه على الشاشة السوداء فتظهر له دائرة ملونة بعيون كرتونية متوترة، وبعد ثوانٍ من العد مع دقات تتسارع، يقع الاختيار على «ضحية» واحدة عشوائياً. يرافق ذلك وميض واهتزاز وقصاصات ملونة وصوت بوق حزين، ومن يهرب قبل الحسم يُفضح أمام الجميع. يعمل التطبيق دون إنترنت ولا يطلب أي صلاحيات.",
+        "en": "\"Tashaghart\" is a playful finger-pick lottery. Everyone puts a finger on the black screen and gets a coloured circle with nervous cartoon eyes; after a few seconds of countdown with quickening beats, one \"victim\" is picked at random. It comes with flashes, vibration, confetti and a sad trumpet, and anyone who runs away before the pick is shamed in front of everyone. The app works offline and asks for no permissions."
+      },
+      "icon": "assets/apps/tashaghart/icon.png",
+      "category": {
+        "ar": "ترفيه",
+        "en": "Entertainment"
+      },
+      "platform": "Android",
+      "minimumAndroidVersion": "5.0",
+      "repositoryUrl": null,
+      "githubRepo": null,
+      "screenshots": [],
+      "features": [
+        {
+          "ar": "قرعة بأصابع عدة أشخاص على شاشة واحدة",
+          "en": "A lottery using several people's fingers on one screen"
+        },
+        {
+          "ar": "عدّ تنازلي بدقات متسارعة، ثم وميض واهتزاز وقصاصات ملونة وصوت بوق حزين",
+          "en": "Countdown with quickening beats, then flashes, vibration, confetti and a sad trumpet"
+        },
+        {
+          "ar": "من يرفع إصبعه قبل الحسم يُفضح أمام الجميع",
+          "en": "Anyone who lifts their finger before the pick is shamed"
+        },
+        {
+          "ar": "يعمل دون إنترنت ولا يطلب أي صلاحيات",
+          "en": "Works offline and asks for no permissions"
+        },
+        {
+          "ar": "نسختان: الأصلية والعربية",
+          "en": "Two versions: original and Arabic"
+        }
+      ],
+      "releases": [
+        {
+          "version": "1.0",
+          "date": "2026-12-13",
+          "changelog": {
+            "ar": [
+              "أول إصدار."
+            ],
+            "en": [
+              "First release."
+            ]
+          },
+          "apkUrl": "https://github.com/alwaldkbyr-wq/talatayt-lab/releases/download/tashaghart-v1.0/Tashaghart-1.0.apk",
+          "releaseUrl": "https://github.com/alwaldkbyr-wq/talatayt-lab/releases/tag/tashaghart-v1.0",
+          "fileSize": 267217,
+          "downloads": [
+            {
+              "label": {
+                "ar": "النسخة الأصلية",
+                "en": "Original version"
+              },
+              "apkUrl": "https://github.com/alwaldkbyr-wq/talatayt-lab/releases/download/tashaghart-v1.0/Tashaghart-1.0.apk",
+              "fileSize": 267217
+            },
+            {
+              "label": {
+                "ar": "النسخة العربية",
+                "en": "Arabic version"
+              },
+              "apkUrl": "https://github.com/alwaldkbyr-wq/talatayt-lab/releases/download/tashaghart-v1.0/Tashaghart-1.0-arabic.apk",
+              "fileSize": 267217
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "al-sahour",
       "status": "published",
       "featured": true,

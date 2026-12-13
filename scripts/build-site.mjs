@@ -138,6 +138,11 @@ const statusBadge = (lang, a) => (a.isPublished ? "" : `<span class="badge badge
 const dlBtn = (lang, a, rel, cls) => (a.isPublished && rel && isApk(rel.apkUrl)
   ? `<a class="${cls}" href="${esc(rel.apkUrl)}" data-dl data-release="${esc(isHttps(rel.releaseUrl) ? rel.releaseUrl : "")}" rel="noopener">${esc(t(lang, "app.download"))}</a>`
   : `<span class="${cls}" aria-disabled="true">${esc(t(lang, "app.download"))}</span>`);
+const dlBtns = (lang, a, rel, cls) => {
+  const list = Array.isArray(rel?.downloads) ? rel.downloads.filter((d) => isApk(d.apkUrl)) : [];
+  if (!a.isPublished || list.length < 2) return dlBtn(lang, a, rel, cls);
+  return list.map((d, i) => `<a class="${i ? cls.replace("btn-primary", "btn-ghost") : cls}" href="${esc(d.apkUrl)}" data-dl data-release="${esc(isHttps(rel.releaseUrl) ? rel.releaseUrl : "")}" rel="noopener">${esc(t(lang, "app.download"))} — ${esc(L(lang, d.label))}</a>`).join("");
+};
 const card = (lang, a) => {
   const href = prefix(lang) + appPath(a);
   return `<article class="app-card${a.isPublished ? "" : " is-placeholder"}"><div class="app-card-top">${icon(lang, a)}<div><h3><a href="${href}">${esc(L(lang, a.name))}</a></h3><div class="cat">${esc(L(lang, a.category))}</div></div></div>` +
@@ -331,7 +336,7 @@ for (const lang of LANGS) {
       `<section class="detail-hero"><div class="container"><nav class="breadcrumb" aria-label="breadcrumb"><a href="${prefix(lang) || "./"}">${esc(t(lang, "app.home"))}</a><span class="sep">/</span><a href="${prefix(lang)}apps.html">${esc(t(lang, "nav.apps"))}</a><span class="sep">/</span><span aria-current="page">${esc(name)}</span></nav>` +
       (a.isPublished ? "" : `<p class="notice" role="note">${esc(t(lang, a.status === "coming-soon" ? "app.comingSoonNote" : "app.placeholderNote"))}</p>`) +
       `<div class="detail-top"><div><div class="detail-id">${icon(lang, a, "lg")}<div><h1>${esc(name)}</h1>${L(lang, a.tagline) ? `<p class="tagline">${esc(L(lang, a.tagline))}</p>` : ""}</div></div><p class="detail-desc">${esc(L(lang, a.description))}</p></div>` +
-      `<aside class="download-box"><ul class="spec">${specs.map(([k, v]) => `<li><span>${esc(t(lang, k))}</span><b>${esc(v)}</b></li>`).join("")}</ul>${dlBtn(lang, a, rel, "btn btn-primary btn-block")}` +
+      `<aside class="download-box"><ul class="spec">${specs.map(([k, v]) => `<li><span>${esc(t(lang, k))}</span><b>${esc(v)}</b></li>`).join("")}</ul>${dlBtns(lang, a, rel, "btn btn-primary btn-block")}` +
       `${isHttps(a.repositoryUrl) ? `<a class="btn btn-ghost btn-block" href="${esc(a.repositoryUrl)}" rel="noopener">${esc(t(lang, "app.viewSource"))}</a>` : ""}</aside></div></div></section>` +
       `<div class="container detail-body"><section><h2>${esc(t(lang, "app.features"))}</h2>${(a.features || []).length ? `<ul class="features">${a.features.map((f) => `<li><span>${esc(L(lang, f))}</span></li>`).join("")}</ul>` : `<p class="notice info">${esc(t(lang, "app.noFeatures"))}</p>`}</section>` +
       `<section><h2>${esc(t(lang, "app.screenshots"))}</h2>${shots.length ? `<div class="gallery">${shots.map((s, i) => `<img src="${esc(s.src)}" alt="${esc(L(lang, s.alt) || name + " " + (i + 1))}" loading="lazy">`).join("")}</div>` : `<p class="notice info">${esc(t(lang, "app.noScreens"))}</p>`}</section>` +
