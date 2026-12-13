@@ -18,7 +18,7 @@ const read = (f) => readFileSync(f, "utf8");
 const sandbox = { window: {} };
 vm.runInNewContext(read("assets/js/i18n.js"), sandbox);
 const DICT = sandbox.window.TL_I18N;
-const APPS_RAW = JSON.parse(read("data/apps.json")).apps || [];
+const APPS_RAW = (JSON.parse(read("data/apps.json")).apps || []).filter((a) => !a.hidden); // "hidden": true keeps data but leaves the app off the site
 const SITE_DATA = JSON.parse(read("data/site.json"));
 const SITE = String(process.env.SITE_URL || SITE_DATA.siteUrl || "").replace(/\/?$/, "/");
 if (!/^https:\/\//.test(SITE) && !process.env.SITE_URL) throw new Error("data/site.json: siteUrl must be the https address of the site");
