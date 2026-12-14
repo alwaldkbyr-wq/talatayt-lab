@@ -218,3 +218,9 @@ SITE_URL=http://localhost:8000/ node scripts/build-site.mjs && python3 -m http.s
 ## English summary
 
 Official static website of TALATAYT LAB (HTML/CSS/vanilla JS, no backend, no dependencies; a small Node script pre-renders per-language and per-app pages, sitemap.xml and robots.txt at deploy time). Bilingual AR (RTL) / EN (LTR) with saved preference, light/dark theme, app catalogue with search & filters, app detail pages, release history with direct APK downloads from GitHub Releases, and optional live sync from public GitHub Releases. Edit `data/apps.json` to add apps and releases; pushes to `main` are validated and deployed to GitHub Pages by `.github/workflows/pages.yml`.
+
+## الزيارات والتنزيلات
+
+- **الزيارات:** كل صفحة (العربية والإنجليزية وصفحات التطبيقات و404) تحمل عدّاد [GoatCounter](https://www.goatcounter.com) دون ملفات تعريف ارتباط. رابط العدّاد في `data/site.json` (`"goatcounter"`)؛ احذفه لإيقاف العدّ.
+- **نقرات التنزيل:** كل نقرة على زر تحميل APK تُسجَّل حدثاً في GoatCounter باسم `download-<id>` (و`download-<id>-<variant>` للنسخ المتعددة؛ `"variant"` في عنصر `downloads`).
+- **عدد التنزيلات الحقيقي:** لملفات APK المرفوعة في GitHub Releases فقط (يعدّها GitHub). يُحفظ وقت النشر في `data/dl-counts.json` ثم يُحدَّث من GitHub API في المتصفح، ويظهر على زر التحميل وفي «التنزيلات» بصفحة التطبيق. الملفات خارج Releases (مثل ميزان الشعر) لا عدد لها هنا، ونقراتها تظهر في GoatCounter.

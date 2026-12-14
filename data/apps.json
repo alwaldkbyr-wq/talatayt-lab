@@ -105,6 +105,7 @@
                 "ar": "نسخة تدكصهك",
                 "en": "Tadaksahak version"
               },
+              "variant": "tadaksahak",
               "apkUrl": "https://github.com/alwaldkbyr-wq/talatayt-lab/releases/download/tashaghart-v1.0/Tashaghart.4.apk",
               "fileSize": 267217
             },
@@ -113,6 +114,7 @@
                 "ar": "النسخة العربية",
                 "en": "Arabic version"
               },
+              "variant": "arabic",
               "apkUrl": "https://github.com/alwaldkbyr-wq/talatayt-lab/releases/download/tashaghart-v1.0/Tashaghart-arabic.apk",
               "fileSize": 267217
             }
