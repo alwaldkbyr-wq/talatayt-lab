@@ -16,7 +16,7 @@
   // its own URL (Arabic at the root, English under en/), and apps have pages at apps/<id>/.
   var BUILT = root.hasAttribute("data-built");
   var LOCK = root.getAttribute("data-lang-lock") || "";
-  var state = { lang: root.getAttribute("lang") === "en" ? "en" : "ar", apps: null, site: null, error: false };
+  var state = { lang: root.getAttribute("lang") === "en" ? "en" : "ar", apps: null, site: null, error: false, dlCounts: {} };
 
   /* ---------------- Icons ---------------- */
   var I = {
@@ -119,17 +119,32 @@
         return x;
       });
     };
-    var key = "tl-gh2-" + repo;
+    return fetchRepoReleases(repo).then(pick);
+  }
+
+  // One request per repository (several apps share the site repository), cached 10 minutes.
+  // Also records the real download count of every APK asset in state.dlCounts.
+  var repoReq = {};
+  function fetchRepoReleases(repo) {
+    if (repoReq[repo]) return repoReq[repo];
+    var key = "tl-gh3-" + repo;
     try {
       var c = JSON.parse(sessionStorage.getItem(key) || "null");
-      if (c && Date.now() - c.t < 10 * 60 * 1000) return Promise.resolve(pick(c.d));
+      if (c && Date.now() - c.t < 10 * 60 * 1000) { Object.assign(state.dlCounts, c.n || {}); return (repoReq[repo] = Promise.resolve(c.d)); }
     } catch (e) {}
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 6000);
-    return fetch("https://api.github.com/repos/" + repo + "/releases?per_page=100", {
+    var req = fetch("https://api.github.com/repos/" + repo + "/releases?per_page=100", {
       headers: { Accept: "application/vnd.github+json" }, signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
       clearTimeout(timer);
+      var counts = {};
+      (list || []).forEach(function (r) {
+        (r.assets || []).forEach(function (a) {
+          if (/\.apk$/i.test(a.name) && typeof a.download_count === "number") counts[a.browser_download_url] = a.download_count;
+        });
+      });
+      Object.assign(state.dlCounts, counts);
       var out = (list || []).filter(function (r) { return !r.draft; }).map(function (r) {
         var apk = (r.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); })[0];
         if (!apk) return null; // data-only releases (no APK) are not app versions
@@ -145,9 +160,46 @@
           prerelease: !!r.prerelease
         };
       }).filter(Boolean);
-      try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: out })); } catch (e) {}
-      return pick(out);
+      try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: out, n: counts })); } catch (e) {}
+      return out;
     }).catch(function () { clearTimeout(timer); return []; });
+    return (repoReq[repo] = req);
+  }
+
+  // Download counts: GitHub only counts APKs that are Release assets ("…/releases/download/…").
+  function releaseRepo(u) {
+    var m = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/releases\/download\//.exec(u || "");
+    return m ? m[1] : "";
+  }
+  function relUrls(rel) {
+    var out = [];
+    if (!rel) return out;
+    [rel.apkUrl].concat((rel.downloads || []).map(function (d) { return d.apkUrl; })).forEach(function (u) {
+      if (isApkUrl(u) && out.indexOf(u) < 0) out.push(u);
+    });
+    return out;
+  }
+  function dlCount(url) { var n = state.dlCounts[url]; return typeof n === "number" ? n : null; }
+  function appDownloads(app) {
+    var seen = {}, total = 0, known = false;
+    (app.releases || []).forEach(function (r) {
+      relUrls(r).forEach(function (u) {
+        if (seen[u]) return;
+        seen[u] = 1;
+        var n = dlCount(u);
+        if (n !== null) { total += n; known = true; }
+      });
+    });
+    return known ? total : null;
+  }
+  function fmtNum(n) {
+    try { return new Intl.NumberFormat(state.lang === "ar" ? "ar-u-nu-latn" : "en").format(n); } catch (e) { return String(n); }
+  }
+  function countPill(url) {
+    var n = dlCount(url);
+    if (n === null) return "";
+    var label = t("app.downloadsCount", { n: fmtNum(n) });
+    return '<span class="dl-n" title="' + esc(label) + '" aria-label="' + esc(label) + '">' + esc(fmtNum(n)) + "</span>";
   }
 
   function normalizeApp(a) {
@@ -189,14 +241,25 @@
   function loadData() {
     return Promise.all([
       getJSON("data/apps.json"),
-      getJSON("data/site.json").catch(function () { return {}; })
+      getJSON("data/site.json").catch(function () { return {}; }),
+      getJSON("data/dl-counts.json").catch(function () { return {}; })
     ]).then(function (res) {
       state.site = res[1] || {};
+      // counts saved at the last deploy; replaced below by live numbers from GitHub when it answers
+      var base = (res[2] && res[2].counts) || {};
+      Object.keys(base).forEach(function (u) { if (typeof base[u] === "number" && !(u in state.dlCounts)) state.dlCounts[u] = base[u]; });
       // "hidden": true keeps an app's data in apps.json but leaves it off the site.
       var raw = ((res[0] && res[0].apps) || []).filter(function (a) { return !a.hidden; });
       return Promise.all(raw.map(function (a) {
-        if (!a.githubRepo || a.status === "placeholder") return Promise.resolve(a);
-        return fetchGithubReleases(a.githubRepo, a.githubTagPrefix).then(function (gh) {
+        var direct = [];
+        (a.releases || []).forEach(function (r) {
+          relUrls(r).forEach(function (u) { var rp = releaseRepo(u); if (rp && direct.indexOf(rp) < 0) direct.push(rp); });
+        });
+        // APKs linked directly to a Release: read that repository too, for their download counts
+        var counts = Promise.all(direct.map(fetchRepoReleases));
+        if (!a.githubRepo || a.status === "placeholder") return counts.then(function () { return a; });
+        return Promise.all([fetchGithubReleases(a.githubRepo, a.githubTagPrefix), counts]).then(function (res) {
+          var gh = res[0];
           var copy = Object.assign({}, a);
           copy.releases = mergeReleases((a.releases || []).map(function (r) { return Object.assign({}, r); }), gh);
           return copy;
@@ -244,6 +307,23 @@
     return out;
   }
 
+  // Each download click is a GoatCounter event "download-<app id>[-<variant>]" (one line per app
+  // in the dashboard). Does nothing when the counter script is blocked or not loaded.
+  function trackDownload(el) {
+    try {
+      var gc = window.goatcounter;
+      if (!gc || typeof gc.count !== "function") return;
+      var id = el.getAttribute("data-app") || "", variant = el.getAttribute("data-variant") || "", ver = el.getAttribute("data-ver") || "";
+      if (!/^[\w-]+$/.test(id)) return;
+      var app = findApp(id);
+      gc.count({
+        path: "download-" + id + (/^[\w-]+$/.test(variant) ? "-" + variant : ""),
+        title: (app ? L(app.name) : id) + (ver ? " " + ver : "") + (variant ? " (" + variant + ")" : ""),
+        event: true
+      });
+    } catch (e) {}
+  }
+
   /* ---------------- Fragments ---------------- */
   function iconHTML(app, size) {
     var cls = "app-icon" + (size ? " " + size : "") + (app.icon ? "" : " is-empty");
@@ -266,7 +346,7 @@
     var list = rel && Array.isArray(rel.downloads) ? rel.downloads.filter(function (d) { return isApkUrl(d.apkUrl); }) : [];
     if (!app.isPublished || list.length < 2) return downloadBtn(app, rel, cls);
     return list.map(function (d, i) {
-      var r = Object.assign({}, rel, { apkUrl: d.apkUrl });
+      var r = Object.assign({}, rel, { apkUrl: d.apkUrl, variant: d.variant || String(i + 1) });
       var c = i === 0 ? cls : cls.replace("btn-primary", "btn-ghost");
       return downloadBtn(app, r, c).replace("<span>" + esc(t("app.download")) + "</span>",
         "<span>" + esc(t("app.download")) + " — " + esc(L(d.label)) + (d.fileSize ? " (" + esc(fmtSize(d.fileSize)) + ")" : "") + "</span>");
@@ -277,8 +357,9 @@
     cls = cls || "btn btn-primary";
     if (app.isPublished && rel && isApkUrl(rel.apkUrl)) {
       var label = t("app.download") + " — " + L(app.name) + " " + rel.version;
-      return '<a class="' + cls + '" href="' + esc(rel.apkUrl) + '" data-dl data-release="' + esc(isSafeUrl(rel.releaseUrl) ? rel.releaseUrl : "") +
-        '" rel="noopener" aria-label="' + esc(label) + '">' + I.download + "<span>" + esc(t("app.download")) + "</span></a>";
+      return '<a class="' + cls + '" href="' + esc(rel.apkUrl) + '" data-dl data-app="' + esc(app.id) + '" data-ver="' + esc(rel.version || "") + '"' +
+        (rel.variant ? ' data-variant="' + esc(rel.variant) + '"' : "") + ' data-release="' + esc(isSafeUrl(rel.releaseUrl) ? rel.releaseUrl : "") +
+        '" rel="noopener" aria-label="' + esc(label) + '">' + I.download + "<span>" + esc(t("app.download")) + "</span>" + countPill(rel.apkUrl) + "</a>";
     }
     return '<span class="' + cls + '" aria-disabled="true" title="' + esc(t("app.noRelease")) + '">' + I.download + "<span>" + esc(t("app.download")) + "</span></span>";
   }
@@ -482,6 +563,8 @@
       ["app.category", esc(L(app.category) || t("app.unknown"))]
     ];
     if (rel && rel.fileSize) specs.push(["app.size", '<span class="ver">' + esc(fmtSize(rel.fileSize)) + "</span>"]);
+    var total = appDownloads(app); // all versions, from GitHub's own counter
+    if (total !== null) specs.push(["app.downloads", '<span class="ver">' + esc(fmtNum(total)) + "</span>"]);
 
     var box = '<aside class="download-box" aria-label="' + esc(t("app.download")) + '"><ul class="spec">' +
       specs.map(function (s) { return "<li><span>" + esc(t(s[0])) + "</span><b>" + s[1] + "</b></li>"; }).join("") + "</ul>" +
@@ -725,6 +808,7 @@
       var href = el.getAttribute("href"), relUrl = el.getAttribute("data-release");
       if (!isApkUrl(href)) { e.preventDefault(); toast(esc(t("dl.invalid"))); return; }
       if (navigator.onLine === false) { e.preventDefault(); toast(esc(t("dl.offline"))); return; }
+      trackDownload(el);
       toast(esc(t("dl.starting")) + " " + (relUrl ? '<a href="' + esc(relUrl) + '" target="_blank" rel="noopener">' + esc(t("dl.releasePage")) + "</a>" : esc(t("dl.releasePage"))) + ".");
     }
   });

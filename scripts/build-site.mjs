@@ -84,7 +84,11 @@ async function githubReleases(repo, tagPrefix) {
     if (process.env.GITHUB_TOKEN) headers.Authorization = "Bearer " + process.env.GITHUB_TOKEN;
     const r = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, { headers, signal: AbortSignal.timeout(15000) });
     if (!r.ok) return [];
-    return (await r.json())
+    const list = await r.json();
+    for (const x of list) for (const as of x.assets || []) {
+      if (/\.apk$/i.test(as.name) && typeof as.download_count === "number") DL_COUNTS[as.browser_download_url] = as.download_count;
+    }
+    return list
       .filter((x) => !x.draft && (!tagPrefix || (x.tag_name || "").startsWith(tagPrefix)))
       .map((x) => {
         const apk = (x.assets || []).find((a) => /\.apk$/i.test(a.name));
@@ -99,6 +103,10 @@ async function githubReleases(repo, tagPrefix) {
   } catch { return []; }
 }
 const cache = {};
+// Real download counts of APKs that are GitHub Release assets ({ apkUrl: count }), written to
+// _site/data/dl-counts.json; the browser script starts from it and refreshes it live.
+const DL_COUNTS = {};
+const releaseRepo = (u) => (/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/releases\/download\//.exec(u || "") || [])[1] || "";
 async function loadApps() {
   const apps = [];
   for (const raw of APPS_RAW) {
@@ -112,6 +120,11 @@ async function loadApps() {
         if (l) for (const f of ["apkUrl", "fileSize", "releaseUrl", "date", "changelog"]) { if (!l[f] && g[f]) l[f] = g[f]; }
         else a.releases.push({ ...g });
       }
+    }
+    // APKs linked directly to a GitHub Release (e.g. variants uploaded by hand): read their counts too
+    for (const r of a.releases) for (const u of [r.apkUrl, ...(r.downloads || []).map((d) => d.apkUrl)]) {
+      const repo = releaseRepo(u);
+      if (repo) cache[repo + "|"] ??= await githubReleases(repo, "");
     }
     a.status = a.status || (a.releases.length ? "published" : "placeholder");
     a.releases.sort((x, y) => (x.date && y.date && x.date !== y.date ? (x.date < y.date ? 1 : -1) : cmpVersion(y.version, x.version)));
@@ -135,13 +148,14 @@ const icon = (lang, a, size) => {
   return `<span class="${cls}" aria-hidden="true">${esc(a.isPublished ? L(lang, a.name).trim().charAt(0).toUpperCase() : "+")}</span>`;
 };
 const statusBadge = (lang, a) => (a.isPublished ? "" : `<span class="badge badge-warn"><span class="dot"></span>${esc(t(lang, a.status === "coming-soon" ? "app.comingSoon" : "app.placeholder"))}</span>`);
+const dlData = (a, rel, variant) => `data-dl data-app="${esc(a.id)}" data-ver="${esc(rel.version || "")}"${variant ? ` data-variant="${esc(variant)}"` : ""}`;
 const dlBtn = (lang, a, rel, cls) => (a.isPublished && rel && isApk(rel.apkUrl)
-  ? `<a class="${cls}" href="${esc(rel.apkUrl)}" data-dl data-release="${esc(isHttps(rel.releaseUrl) ? rel.releaseUrl : "")}" rel="noopener">${esc(t(lang, "app.download"))}</a>`
+  ? `<a class="${cls}" href="${esc(rel.apkUrl)}" ${dlData(a, rel)} data-release="${esc(isHttps(rel.releaseUrl) ? rel.releaseUrl : "")}" rel="noopener">${esc(t(lang, "app.download"))}</a>`
   : `<span class="${cls}" aria-disabled="true">${esc(t(lang, "app.download"))}</span>`);
 const dlBtns = (lang, a, rel, cls) => {
   const list = Array.isArray(rel?.downloads) ? rel.downloads.filter((d) => isApk(d.apkUrl)) : [];
   if (!a.isPublished || list.length < 2) return dlBtn(lang, a, rel, cls);
-  return list.map((d, i) => `<a class="${i ? cls.replace("btn-primary", "btn-ghost") : cls}" href="${esc(d.apkUrl)}" data-dl data-release="${esc(isHttps(rel.releaseUrl) ? rel.releaseUrl : "")}" rel="noopener">${esc(t(lang, "app.download"))} — ${esc(L(lang, d.label))}</a>`).join("");
+  return list.map((d, i) => `<a class="${i ? cls.replace("btn-primary", "btn-ghost") : cls}" href="${esc(d.apkUrl)}" ${dlData(a, rel, d.variant || String(i + 1))} data-release="${esc(isHttps(rel.releaseUrl) ? rel.releaseUrl : "")}" rel="noopener">${esc(t(lang, "app.download"))} — ${esc(L(lang, d.label))}</a>`).join("");
 };
 const card = (lang, a) => {
   const href = prefix(lang) + appPath(a);
@@ -209,6 +223,11 @@ const metaSet = (html, sel, attr, value) => {
   return html.replace(re, (m, a, b) => a + esc(value) + b);
 };
 
+// Visit counting (GoatCounter, no cookies): "goatcounter" in data/site.json is the count URL.
+const GC = /^https:\/\/[\w-]+\.goatcounter\.com\/count$/.test(SITE_DATA.goatcounter || "") ? SITE_DATA.goatcounter : "";
+const withAnalytics = (h) => (GC && !h.includes("data-goatcounter=")
+  ? h.replace("</head>", `<script data-goatcounter="${GC}" async src="https://gc.zgo.at/count.js"></script>\n</head>`) : h);
+
 function transform(src, { lang, depth, path, title, desc, image, extraHead = "", bodyAttrs = "" }) {
   let h = src;
   const other = lang === "ar" ? "en" : "ar";
@@ -230,6 +249,7 @@ function transform(src, { lang, depth, path, title, desc, image, extraHead = "",
   // hreflang links must come before boot.js, which reads them
   h = h.replace('<link rel="icon"', alternates.trim() + "\n<link rel=\"icon\"");
   h = h.replace("</head>", extraHead + "</head>");
+  h = withAnalytics(h);
   // static text
   h = h.replace(/(<(\w+)\b[^>]*\sdata-i18n="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, key, _t, close) => open + esc(t(lang, key)) + close);
   h = h.replace(/(data-i18n-attr="placeholder:([^"]+)"[^>]*\splaceholder=")[^"]*"/g, (m, a, key) => a + esc(t(lang, key)) + '"');
@@ -331,6 +351,10 @@ for (const lang of LANGS) {
       ["app.android", a.minimumAndroidVersion ? t(lang, "app.androidMin", { v: a.minimumAndroidVersion }) : t(lang, "app.unknown")], ["app.platform", L(lang, a.platform) || t(lang, "app.unknown")],
       ["app.category", L(lang, a.category) || t(lang, "app.unknown")]];
     if (rel?.fileSize) specs.push(["app.size", fmtSize(rel.fileSize)]);
+    const total = [...new Set(a.releases.flatMap((r) => [r.apkUrl, ...(r.downloads || []).map((d) => d.apkUrl)]).filter((u) => u && typeof DL_COUNTS[u] === "number"))]
+      .reduce((n, u) => n + DL_COUNTS[u], 0);
+    if (Object.keys(DL_COUNTS).length && a.releases.some((r) => typeof DL_COUNTS[r.apkUrl] === "number" || (r.downloads || []).some((d) => typeof DL_COUNTS[d.apkUrl] === "number")))
+      specs.push(["app.downloads", String(total)]);
     const shots = (a.screenshots || []).map((s) => (typeof s === "string" ? { src: s } : s)).filter((s) => s && s.src);
     const body =
       `<section class="detail-hero"><div class="container"><nav class="breadcrumb" aria-label="breadcrumb"><a href="${prefix(lang) || "./"}">${esc(t(lang, "app.home"))}</a><span class="sep">/</span><a href="${prefix(lang)}apps.html">${esc(t(lang, "nav.apps"))}</a><span class="sep">/</span><span aria-current="page">${esc(name)}</span></nav>` +
@@ -354,13 +378,14 @@ for (const lang of LANGS) {
 // 404 page (served at any missing URL, so it uses an absolute <base>)
 const basePath = new URL(SITE).pathname;
 let nf = read("404.html").replace(/<base href="[^"]*">/, `<base href="${basePath}">`);
-write("404.html", nf);
+write("404.html", withAnalytics(nf));
 
 // sitemap.xml with language alternates
 const urls = [...new Set(sitemap)].map((p) => LANGS.map((lang) => `  <url>\n    <loc>${abs(lang, p)}</loc>\n` +
   LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${abs(l, p)}"/>\n`).join("") +
   `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs("ar", p)}"/>\n  </url>`).join("\n")).join("\n");
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`);
+write("data/dl-counts.json", JSON.stringify({ updated: new Date().toISOString(), counts: DL_COUNTS }));
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 if (SITE_DATA.googleSiteVerificationFile && /^google[\w]+\.html$/.test(SITE_DATA.googleSiteVerificationFile)) {
   write(SITE_DATA.googleSiteVerificationFile, `google-site-verification: ${SITE_DATA.googleSiteVerificationFile}`);
