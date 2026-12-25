@@ -867,4 +867,11 @@
     });
   }
   boot();
+
+  /* ---------------- Ads ---------------- */
+  // push() fills the first unfilled <ins>, so boxes hidden at this screen size are removed first.
+  $$(".ad").forEach(function (box) { if (getComputedStyle(box).display === "none") box.remove(); });
+  $$(".ad ins.adsbygoogle").forEach(function () {
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+  });
 })();

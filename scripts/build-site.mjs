@@ -235,6 +235,17 @@ if (ADS && !/^ca-pub-\d{16}$/.test(ADS)) throw new Error("data/site.json: adsens
 const withAds = (h) => (ADS
   ? h.replace("</head>", `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS}"\n     crossorigin="anonymous"></script>\n</head>`) : h);
 
+// Ad spaces: "adsenseSlots" in data/site.json holds the ad unit ids. "side" fills the two rails beside
+// the content (wide screens only), "end" fills one box after the content (phones and small screens).
+// An empty id leaves no trace on the page. assets/js/main.js requests only the boxes that are visible.
+const SLOTS = SITE_DATA.adsenseSlots || {};
+for (const [k, v] of Object.entries(SLOTS)) if (v && !/^\d{6,}$/.test(v)) throw new Error(`data/site.json: adsenseSlots.${k} must be the numeric ad unit id`);
+const adBox = (lang, kind, slot, attrs) => (ADS && slot
+  ? `<aside class="ad ${kind}" aria-label="${esc(t(lang, "ads.label"))}"><small>${esc(t(lang, "ads.label"))}</small><ins class="adsbygoogle" data-ad-client="${ADS}" data-ad-slot="${slot}"${attrs}></ins></aside>\n` : "");
+const withAdSpaces = (h, lang) => h.replace("</main>", () =>
+  adBox(lang, "ad-side ad-side-start", SLOTS.side, "") + adBox(lang, "ad-side ad-side-end", SLOTS.side, "") +
+  adBox(lang, "ad-end", SLOTS.end, ' data-ad-format="horizontal" data-full-width-responsive="false"') + "</main>");
+
 function transform(src, { lang, depth, path, title, desc, image, extraHead = "", bodyAttrs = "" }) {
   let h = src;
   const other = lang === "ar" ? "en" : "ar";
@@ -256,7 +267,7 @@ function transform(src, { lang, depth, path, title, desc, image, extraHead = "",
   // hreflang links must come before boot.js, which reads them
   h = h.replace('<link rel="icon"', alternates.trim() + "\n<link rel=\"icon\"");
   h = h.replace("</head>", extraHead + "</head>");
-  h = withAds(withAnalytics(h));
+  h = withAdSpaces(withAds(withAnalytics(h)), lang);
   // static text
   h = h.replace(/(<(\w+)\b[^>]*\sdata-i18n="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, key, _t, close) => open + esc(t(lang, key)) + close);
   h = h.replace(/(data-i18n-attr="placeholder:([^"]+)"[^>]*\splaceholder=")[^"]*"/g, (m, a, key) => a + esc(t(lang, key)) + '"');
