@@ -549,3 +549,21 @@ html[lang="ar"] .eyebrow, html[lang="ar"] .footer-col h3 { font-family: var(--fo
 .hero-brand .hb-sep { color: var(--accent); margin-inline: 4px; }
 .footer-about .footer-brand { margin-top: 14px; color: var(--text-2); font-weight: 600; }
 .footer-about .footer-brand + p { margin-top: 6px; }
+
+/* Ad spaces: rails in the empty margins on wide screens, otherwise one box after the content.
+   They scroll with the page (no floating ads) and take no room when Google has no ad to show. */
+.ad small { display: block; color: var(--muted); font-size: 12px; line-height: 1.6; text-align: center; }
+.ad ins { display: block; }
+.ad:has(ins[data-ad-status="unfilled"]) { display: none; }
+.ad-side { display: none; }
+.ad-end { width: 100%; max-width: 728px; margin: 56px auto 24px; padding-inline: var(--gutter); }
+@media (min-width: 1536px) {
+  main { position: relative; min-height: 700px; }
+  .ad-end { display: none; }
+  .ad-side { display: block; position: absolute; top: 40px; width: 160px; }
+  .ad-side ins { width: 160px; height: 600px; }
+  .ad-side-start { inset-inline-end: calc(50% + var(--container) / 2); }
+  .ad-side-end { inset-inline-start: calc(50% + var(--container) / 2); }
+  /* app pages: the download box is on this side; keep ads away from the download button */
+  [data-page="app"] .ad-side-end { display: none; }
+}
