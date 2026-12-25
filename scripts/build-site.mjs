@@ -228,6 +228,13 @@ const GC = /^https:\/\/[\w-]+\.goatcounter\.com\/count$/.test(SITE_DATA.goatcoun
 const withAnalytics = (h) => (GC && !h.includes("data-goatcounter=")
   ? h.replace("</head>", `<script data-goatcounter="${GC}" async src="https://gc.zgo.at/count.js"></script>\n</head>`) : h);
 
+// Google AdSense: "adsenseClient" in data/site.json is the publisher id (ca-pub-...). Written into the
+// <head> of every content page; not on 404, because AdSense policy forbids ads on error pages.
+const ADS = SITE_DATA.adsenseClient || "";
+if (ADS && !/^ca-pub-\d{16}$/.test(ADS)) throw new Error("data/site.json: adsenseClient must look like ca-pub-0000000000000000");
+const withAds = (h) => (ADS
+  ? h.replace("</head>", `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS}"\n     crossorigin="anonymous"></script>\n</head>`) : h);
+
 function transform(src, { lang, depth, path, title, desc, image, extraHead = "", bodyAttrs = "" }) {
   let h = src;
   const other = lang === "ar" ? "en" : "ar";
@@ -249,7 +256,7 @@ function transform(src, { lang, depth, path, title, desc, image, extraHead = "",
   // hreflang links must come before boot.js, which reads them
   h = h.replace('<link rel="icon"', alternates.trim() + "\n<link rel=\"icon\"");
   h = h.replace("</head>", extraHead + "</head>");
-  h = withAnalytics(h);
+  h = withAds(withAnalytics(h));
   // static text
   h = h.replace(/(<(\w+)\b[^>]*\sdata-i18n="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, key, _t, close) => open + esc(t(lang, key)) + close);
   h = h.replace(/(data-i18n-attr="placeholder:([^"]+)"[^>]*\splaceholder=")[^"]*"/g, (m, a, key) => a + esc(t(lang, key)) + '"');
