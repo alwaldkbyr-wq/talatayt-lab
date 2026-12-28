@@ -122,12 +122,18 @@
     return fetchRepoReleases(repo).then(pick);
   }
 
+  // GitHub publishes each asset's digest as "sha256:<hex>"
+  function apkSha256(asset) {
+    var m = /^sha256:([0-9a-f]{64})$/.exec((asset && asset.digest) || "");
+    return m ? m[1] : null;
+  }
+
   // One request per repository (several apps share the site repository), cached 10 minutes.
   // Also records the real download count of every APK asset in state.dlCounts.
   var repoReq = {};
   function fetchRepoReleases(repo) {
     if (repoReq[repo]) return repoReq[repo];
-    var key = "tl-gh3-" + repo;
+    var key = "tl-gh4-" + repo;
     try {
       var c = JSON.parse(sessionStorage.getItem(key) || "null");
       if (c && Date.now() - c.t < 10 * 60 * 1000) { Object.assign(state.dlCounts, c.n || {}); return (repoReq[repo] = Promise.resolve(c.d)); }
@@ -156,6 +162,7 @@
           changelog: r.body || "",
           apkUrl: apk ? apk.browser_download_url : null,
           fileSize: apk ? apk.size : null,
+          sha256: apkSha256(apk),
           releaseUrl: r.html_url,
           prerelease: !!r.prerelease
         };
@@ -228,6 +235,7 @@
       if (l) {
         if (!l.apkUrl && g.apkUrl) l.apkUrl = g.apkUrl;
         if (!l.fileSize && g.fileSize) l.fileSize = g.fileSize;
+        if (!l.sha256 && g.sha256 && l.apkUrl === g.apkUrl) l.sha256 = g.sha256;
         if (!l.releaseUrl && g.releaseUrl) l.releaseUrl = g.releaseUrl;
         if (!l.date && g.date) l.date = g.date;
         if (!l.changelog && g.changelog) l.changelog = g.changelog;
@@ -392,6 +400,11 @@
       "<div>" + downloadBtn(app, rel, "btn btn-dark btn-sm") + "</div></li>";
   }
 
+  // Source archive of a release (GPL apps must offer it next to the download)
+  function sourceBtn(rel, cls) {
+    return rel && isSafeUrl(rel.sourceUrl) ? '<a class="' + cls + '" href="' + esc(rel.sourceUrl) + '" rel="noopener"><span>' + esc(t("app.source")) + "</span></a>" : "";
+  }
+
   function timelineItem(app, rel, isLatest) {
     var lines = changelogLines(rel.changelog);
     var meta = [];
@@ -401,12 +414,14 @@
     if (isSafeUrl(rel.releaseUrl)) {
       actions += '<a class="btn btn-ghost btn-sm" href="' + esc(rel.releaseUrl) + '" target="_blank" rel="noopener">' + I.github + "<span>" + esc(t("app.viewRelease")) + "</span></a>";
     }
+    actions += sourceBtn(rel, "btn btn-ghost btn-sm");
     return '<li class="tl-item' + (isLatest ? " is-latest" : "") + '" id="v' + esc(rel.version) + '"><div class="tl-card">' +
       '<div class="tl-head"><span class="v">v' + esc(rel.version) + "</span>" +
       (isLatest ? '<span class="badge badge-accent">' + esc(t("app.latest")) + "</span>" : "") +
       (rel.prerelease ? '<span class="badge badge-warn">pre-release</span>' : "") +
       meta.join('<span aria-hidden="true" style="color:var(--line-strong)">•</span>') + "</div>" +
       (lines.length ? '<ul class="tl-changes">' + lines.map(function (l) { return '<li class="' + (l.h ? "h" : "") + '">' + esc(l.text) + "</li>"; }).join("") + "</ul>" : "") +
+      (rel.sha256 ? '<p class="tl-hash"><span>' + esc(t("app.sha256")) + "</span><code>" + esc(rel.sha256) + "</code></p>" : "") +
       '<div class="tl-actions">' + actions + "</div></div></li>";
   }
 
@@ -569,6 +584,7 @@
     var box = '<aside class="download-box" aria-label="' + esc(t("app.download")) + '"><ul class="spec">' +
       specs.map(function (s) { return "<li><span>" + esc(t(s[0])) + "</span><b>" + s[1] + "</b></li>"; }).join("") + "</ul>" +
       downloadBtns(app, rel, "btn btn-primary btn-block") +
+      sourceBtn(rel, "btn btn-ghost btn-block") +
       (isSafeUrl(app.repositoryUrl) ? '<a class="btn btn-ghost btn-block" href="' + esc(app.repositoryUrl) + '" target="_blank" rel="noopener">' + I.github + "<span>" + esc(t("app.viewSource")) + "</span></a>" : "") +
       '<p class="download-hint">' + esc(app.isPublished && rel && isApkUrl(rel.apkUrl) ? t("app.downloadHint") : t("app.noRelease")) + "</p></aside>";
 
@@ -588,6 +604,18 @@
         '<p style="margin-top:20px"><a class="link-arrow" href="releases.html?app=' + encodeURIComponent(app.id) + '">' + esc(t("app.allReleases")) + I.arrow + "</a></p>"
       : '<p class="notice info">' + I.info + "<span>" + esc(t("app.noRelease")) + "</span></p>";
 
+    var privacyHTML = (app.privacy || []).length
+      ? '<section aria-labelledby="h-priv" id="privacy"><h2 id="h-priv">' + esc(t("app.privacy")) + '</h2><ul class="facts">' +
+        app.privacy.map(function (p) { return "<li>" + esc(L(p)) + "</li>"; }).join("") + "</ul></section>"
+      : "";
+    var licensesHTML = (app.licenses || []).length
+      ? '<section aria-labelledby="h-lic" id="licenses"><h2 id="h-lic">' + esc(t("app.licenses")) + '</h2><ul class="facts">' +
+        app.licenses.map(function (l) {
+          var link = function (u, s) { return isSafeUrl(u) ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(s) + "</a>" : esc(s); };
+          return "<li><strong>" + link(l.url, L(l.name)) + "</strong> <bdi>(" + link(l.licenseUrl, l.license) + ")</bdi><br>" + esc(L(l.note)) + "</li>";
+        }).join("") + "</ul></section>"
+      : "";
+
     main.innerHTML =
       '<section class="detail-hero"><div class="container">' +
         '<nav class="breadcrumb" aria-label="breadcrumb"><a href="./">' + esc(t("app.home")) + '</a><span class="sep">/</span><a href="apps.html">' + esc(t("nav.apps")) + '</a><span class="sep">/</span><span aria-current="page">' + esc(name) + "</span></nav>" +
@@ -603,6 +631,7 @@
         '<section aria-labelledby="h-feat"><h2 id="h-feat">' + esc(t("app.features")) + "</h2>" + featsHTML + "</section>" +
         '<section aria-labelledby="h-shots"><h2 id="h-shots">' + esc(t("app.screenshots")) + "</h2>" + shotsHTML + "</section>" +
         '<section aria-labelledby="h-hist" id="history"><h2 id="h-hist">' + esc(t("app.history")) + "</h2>" + historyHTML + "</section>" +
+        privacyHTML + licensesHTML +
       "</div>";
 
     setupLightbox(shots, name);

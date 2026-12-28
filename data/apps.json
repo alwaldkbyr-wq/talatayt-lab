@@ -1,6 +1,79 @@
 {
   "apps": [
     {
+      "id": "talatayt-board",
+      "status": "published",
+      "featured": false,
+      "name": { "ar": "تلاتيت بورد", "en": "Talatayt Board" },
+      "tagline": {
+        "ar": "كيبورد عربي بحافظة غير محدودة قابلة للبحث، وبلا إنترنت",
+        "en": "An Arabic keyboard with an unlimited, searchable clipboard and no internet access"
+      },
+      "description": {
+        "ar": "«تلاتيت بورد» كيبورد عربي على قالب سامسونج: حافظة غير محدودة يمكن البحث فيها، وتحريك المؤشر من زر المسافة، واقتراحات عربية من قاموس مدمج، وثيمات جاهزة، وإعدادات بتصميم الزجاج السائل. لا يطلب صلاحية الإنترنت. وهو نسخة معدّلة من لوحة المفاتيح مفتوحة المصدر HeliBoard.",
+        "en": "Talatayt Board is an Arabic keyboard with a Samsung-style layout: an unlimited clipboard you can search, cursor control from the space bar, Arabic suggestions from a built-in dictionary, ready-made themes and liquid-glass settings. It does not request the internet permission. It is a modified version of the open-source keyboard HeliBoard."
+      },
+      "icon": "assets/apps/talatayt-board/icon.png",
+      "category": { "ar": "لوحة مفاتيح", "en": "Keyboard" },
+      "platform": "Android",
+      "minimumAndroidVersion": "5.0",
+      "repositoryUrl": null,
+      "githubRepo": "alwaldkbyr-wq/talatayt-lab",
+      "githubTagPrefix": "talatayt-board-v",
+      "screenshots": [],
+      "features": [
+        { "ar": "حافظة بلا حد للمدة أو العدد، مع تثبيت العناصر المهمة", "en": "A clipboard with no time or item limit, and pinning for important items" },
+        { "ar": "بحث في الحافظة لا يتأثر بالهمزات والتشكيل: «احمد» تجد «أحمد»", "en": "Clipboard search that ignores hamza forms and diacritics" },
+        { "ar": "ضغطة مطولة على زر المسافة تحوّله إلى لوحة لمس تحرّك المؤشر", "en": "Long-press the space bar to use it as a trackpad for the cursor" },
+        { "ar": "اقتراحات عربية من قاموس مدمج يعمل دون إنترنت", "en": "Arabic suggestions from a built-in offline dictionary" },
+        { "ar": "ثيمات جاهزة فاتحة وداكنة", "en": "Ready-made light and dark themes" },
+        { "ar": "ضغطة مطولة على زر الحذف تحذف كلمة كلمة", "en": "Hold delete to erase whole words" }
+      ],
+      "privacy": [
+        { "ar": "لا يطلب التطبيق صلاحية الإنترنت، فلا يرسل ما تكتبه إلى أي خادم، ولا يجمع بيانات ولا يعرض إعلانات.", "en": "The app does not request the internet permission, so it does not send what you type to any server. It collects no data and shows no ads." },
+        { "ar": "أي كيبورد يرى بطبيعته كل ما تكتبه به. يحفظ هذا التطبيق على هاتفك الكلمات التي يتعلمها لتحسين الاقتراحات، ويمكنك إيقاف ذلك من الإعدادات.", "en": "Any keyboard can by nature see everything you type with it. This app stores the words it learns on your phone to improve suggestions, and you can turn that off in the settings." },
+        { "ar": "تُحفظ النصوص والصور التي تنسخها في سجل الحافظة على هاتفك دون حد زمني. زر «امحُ الحافظة» يمسح كل شيء عدا العناصر المثبتة، ويمكنك إيقاف السجل من الإعدادات.", "en": "Text and images you copy are kept in the clipboard history on your phone with no time limit. The \"Clear clipboard\" button erases everything except pinned items, and you can turn the history off in the settings." },
+        { "ar": "لا يُحفظ في السجل ما يعلّمه النظام محتوى حساسًا، مثل كلمات المرور التي ينسخها مدير كلمات المرور. لا تضع كل التطبيقات هذه العلامة، فامسح ما لا تريد بقاءه.", "en": "Content the system marks as sensitive, such as passwords copied from a password manager, is not saved. Not every app sets that mark, so clear anything you do not want kept." },
+        { "ar": "إذا كان النسخ الاحتياطي في أندرويد مفعّلًا على هاتفك، فقد يشمل بيانات التطبيق ومنها الحافظة، ويُحفظ في حسابك لدى Google.", "en": "If Android backup is turned on, it may include the app's data, clipboard included, and store it in your Google account." },
+        { "ar": "صلاحية جهات الاتصال اختيارية، ولا تُستعمل إلا إذا فعّلت اقتراح الأسماء.", "en": "The contacts permission is optional and is used only if you turn on name suggestions." }
+      ],
+      "licenses": [
+        {
+          "name": "HeliBoard",
+          "url": "https://github.com/HeliBorg/HeliBoard",
+          "license": "GPL-3.0",
+          "licenseUrl": "https://www.gnu.org/licenses/gpl-3.0.html",
+          "note": { "ar": "تلاتيت بورد نسخة معدّلة منه، عُدّلت في ديسمبر 2026، وهي كلها برخصة GPL-3.0. الشيفرة الكاملة المعدّلة مرفقة بكل إصدار مجانًا. وفيه أجزاء من مشروع أندرويد مفتوح المصدر برخصة Apache-2.0.", "en": "Talatayt Board is a version of it modified in December 2026, and is licensed as a whole under GPL-3.0. The complete modified source code is attached to each release free of charge. It includes parts of the Android Open Source Project under Apache-2.0." }
+        },
+        {
+          "name": "IBM Plex Sans Arabic",
+          "url": "https://github.com/IBM/plex",
+          "license": "SIL OFL 1.1",
+          "licenseUrl": "https://openfontlicense.org/open-font-license-official-text/",
+          "note": { "ar": "خط الواجهة والأزرار، من IBM، دون تعديل.", "en": "The interface and key font, by IBM, unmodified." }
+        },
+        {
+          "name": { "ar": "القاموس العربي", "en": "Arabic dictionary" },
+          "url": "https://codeberg.org/Helium314/aosp-dictionaries",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "note": { "ar": "من مستودع قواميس HeliBoard، ومبني على قوائم كلمات Leipzig Corpora Collection. غُيّر اسم الملف فقط.", "en": "From the HeliBoard dictionaries repository, built from Leipzig Corpora Collection word lists. Only the file name was changed." }
+        }
+      ],
+      "releases": [
+        {
+          "version": "1.0",
+          "date": "2026-12-28",
+          "changelog": { "ar": ["أول إصدار."], "en": ["First release."] },
+          "apkUrl": "https://github.com/alwaldkbyr-wq/talatayt-lab/releases/download/talatayt-board-v1.0/talatayt-board-v1.0.apk",
+          "sourceUrl": "https://github.com/alwaldkbyr-wq/talatayt-lab/releases/download/talatayt-board-v1.0/talatayt-board-v1.0-source.zip",
+          "releaseUrl": "https://github.com/alwaldkbyr-wq/talatayt-lab/releases/tag/talatayt-board-v1.0",
+          "fileSize": 25812519,
+          "sha256": "bef27c936d67ac6378c6a555ee0175ec98fd63a0ddd7abf91dc7e8681a1058bb"
+        }
+      ]
+    },
+    {
       "id": "tashaghart",
       "status": "published",
       "featured": true,

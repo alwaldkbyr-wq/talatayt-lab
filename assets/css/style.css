@@ -373,6 +373,9 @@ html[dir="rtl"] .select { background-position: left 16px center; }
 .tl-changes li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .75em; width: 6px; height: 2px; background: var(--accent); }
 .tl-changes li.h { padding-inline-start: 0; font-weight: 600; color: var(--text); margin-top: 6px; }
 .tl-changes li.h::before { display: none; }
+.tl-hash { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+.tl-hash span { display: block; }
+.tl-hash code { display: block; margin-top: 4px; font-family: var(--font-mono); direction: ltr; text-align: start; overflow-wrap: anywhere; color: var(--text-2); }
 .tl-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .rel-group { padding-block: 32px; border-bottom: 1px solid var(--line); }
@@ -410,6 +413,9 @@ html[dir="rtl"] .select { background-position: left 16px center; }
 .detail-body h2 { font-size: 24px; margin-bottom: 18px; }
 .features { list-style: none; display: grid; gap: 12px; }
 @media (min-width: 640px) { .features { grid-template-columns: repeat(2, 1fr); } }
+.facts { display: grid; gap: 14px; padding-inline-start: 20px; max-width: 75ch; color: var(--text-2); line-height: 1.8; }
+.facts a { text-decoration: underline; text-underline-offset: 3px; }
+.facts strong { color: var(--text); }
 .features li {
   display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: var(--radius);
   background: var(--surface); border: 1px solid var(--line); font-size: 15.5px;

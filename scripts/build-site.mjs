@@ -97,7 +97,7 @@ async function githubReleases(repo, tagPrefix) {
         return {
           version: cleanVersion(tag).replace(/[-_.]build[-_.]?\d+$/i, ""),
           date: (x.published_at || "").slice(0, 10), changelog: x.body || "",
-          apkUrl: apk.browser_download_url, fileSize: apk.size, releaseUrl: x.html_url, prerelease: !!x.prerelease,
+          apkUrl: apk.browser_download_url, fileSize: apk.size, sha256: (/^sha256:([0-9a-f]{64})$/.exec(apk.digest || "") || [])[1] || null, releaseUrl: x.html_url, prerelease: !!x.prerelease,
         };
       }).filter(Boolean);
   } catch { return []; }
@@ -117,7 +117,10 @@ async function loadApps() {
       cache[key] ??= await githubReleases(a.githubRepo, a.githubTagPrefix);
       for (const g of cache[key]) {
         const l = a.releases.find((r) => r.version === g.version);
-        if (l) for (const f of ["apkUrl", "fileSize", "releaseUrl", "date", "changelog"]) { if (!l[f] && g[f]) l[f] = g[f]; }
+        if (l) {
+          for (const f of ["apkUrl", "fileSize", "releaseUrl", "date", "changelog"]) { if (!l[f] && g[f]) l[f] = g[f]; }
+          if (!l.sha256 && g.sha256 && l.apkUrl === g.apkUrl) l.sha256 = g.sha256;
+        }
         else a.releases.push({ ...g });
       }
     }
@@ -163,11 +166,14 @@ const card = (lang, a) => {
     `<p class="desc">${esc(L(lang, a.tagline) || L(lang, a.description))}</p><div class="app-meta">${a.currentVersion ? `<span class="badge"><span class="ver">v${esc(a.currentVersion)}</span></span>` : ""}${a.platform ? `<span class="badge">${esc(L(lang, a.platform))}</span>` : ""}${statusBadge(lang, a)}</div>` +
     `<div class="app-actions">${dlBtn(lang, a, a.latest, "btn btn-primary btn-sm")}<a class="btn btn-ghost btn-sm" href="${href}">${esc(t(lang, "app.details"))}</a></div></article>`;
 };
+// Source archive of a release (GPL apps must offer it next to the download)
+const sourceBtn = (lang, r, cls) => (isHttps(r?.sourceUrl) ? `<a class="${cls}" href="${esc(r.sourceUrl)}" rel="noopener">${esc(t(lang, "app.source"))}</a>` : "");
 const timeline = (lang, a) => `<ol class="timeline">${a.releases.map((r, i) => {
   const lines = changelogLines(lang, r.changelog);
   return `<li class="tl-item${i === 0 ? " is-latest" : ""}" id="v${esc(r.version)}"><div class="tl-card"><div class="tl-head"><span class="v">v${esc(r.version)}</span>${r.date ? `<time datetime="${esc(r.date)}">${fmtDate(lang, r.date)}</time>` : ""}${r.fileSize ? `<span class="size">${esc(fmtSize(r.fileSize))}</span>` : ""}</div>` +
     (lines.length ? `<ul class="tl-changes">${lines.map((l) => `<li${l.h ? ' class="h"' : ""}>${esc(l.text)}</li>`).join("")}</ul>` : "") +
-    `<div class="tl-actions">${dlBtn(lang, a, r, "btn btn-sm btn-ghost")}${isHttps(r.releaseUrl) ? `<a class="btn btn-ghost btn-sm" href="${esc(r.releaseUrl)}" rel="noopener">${esc(t(lang, "app.viewRelease"))}</a>` : ""}</div></div></li>`;
+    (r.sha256 ? `<p class="tl-hash"><span>${esc(t(lang, "app.sha256"))}</span><code>${esc(r.sha256)}</code></p>` : "") +
+    `<div class="tl-actions">${dlBtn(lang, a, r, "btn btn-sm btn-ghost")}${isHttps(r.releaseUrl) ? `<a class="btn btn-ghost btn-sm" href="${esc(r.releaseUrl)}" rel="noopener">${esc(t(lang, "app.viewRelease"))}</a>` : ""}${sourceBtn(lang, r, "btn btn-ghost btn-sm")}</div></div></li>`;
 }).join("")}</ol>`;
 const releaseRow = (lang, a, r) => `<li class="release"><div class="release-app">${icon(lang, a, "sm")}<div><strong><a href="${prefix(lang) + appPath(a)}">${esc(L(lang, a.name))}</a></strong><small><span class="ver">v${esc(r.version)}</span>${r.date ? ` · <time datetime="${esc(r.date)}">${fmtDate(lang, r.date)}</time>` : ""}</small></div></div>` +
   `<div class="release-info"><p class="summary">${esc(changelogLines(lang, r.changelog).filter((l) => !l.h).slice(0, 2).map((l) => l.text).join(" · "))}</p></div><div>${dlBtn(lang, a, r, "btn btn-dark btn-sm")}</div></li>`;
@@ -374,15 +380,19 @@ for (const lang of LANGS) {
     if (Object.keys(DL_COUNTS).length && a.releases.some((r) => typeof DL_COUNTS[r.apkUrl] === "number" || (r.downloads || []).some((d) => typeof DL_COUNTS[d.apkUrl] === "number")))
       specs.push(["app.downloads", String(total)]);
     const shots = (a.screenshots || []).map((s) => (typeof s === "string" ? { src: s } : s)).filter((s) => s && s.src);
+    const link = (u, s) => (isHttps(u) ? `<a href="${esc(u)}" rel="noopener">${esc(s)}</a>` : esc(s));
+    const facts =
+      ((a.privacy || []).length ? `<section id="privacy"><h2>${esc(t(lang, "app.privacy"))}</h2><ul class="facts">${a.privacy.map((p) => `<li>${esc(L(lang, p))}</li>`).join("")}</ul></section>` : "") +
+      ((a.licenses || []).length ? `<section id="licenses"><h2>${esc(t(lang, "app.licenses"))}</h2><ul class="facts">${a.licenses.map((l) => `<li><strong>${link(l.url, L(lang, l.name))}</strong> <bdi>(${link(l.licenseUrl, l.license)})</bdi><br>${esc(L(lang, l.note))}</li>`).join("")}</ul></section>` : "");
     const body =
       `<section class="detail-hero"><div class="container"><nav class="breadcrumb" aria-label="breadcrumb"><a href="${prefix(lang) || "./"}">${esc(t(lang, "app.home"))}</a><span class="sep">/</span><a href="${prefix(lang)}apps.html">${esc(t(lang, "nav.apps"))}</a><span class="sep">/</span><span aria-current="page">${esc(name)}</span></nav>` +
       (a.isPublished ? "" : `<p class="notice" role="note">${esc(t(lang, a.status === "coming-soon" ? "app.comingSoonNote" : "app.placeholderNote"))}</p>`) +
       `<div class="detail-top"><div><div class="detail-id">${icon(lang, a, "lg")}<div><h1>${esc(name)}</h1>${L(lang, a.tagline) ? `<p class="tagline">${esc(L(lang, a.tagline))}</p>` : ""}</div></div><p class="detail-desc">${esc(L(lang, a.description))}</p></div>` +
-      `<aside class="download-box"><ul class="spec">${specs.map(([k, v]) => `<li><span>${esc(t(lang, k))}</span><b>${esc(v)}</b></li>`).join("")}</ul>${dlBtns(lang, a, rel, "btn btn-primary btn-block")}` +
+      `<aside class="download-box"><ul class="spec">${specs.map(([k, v]) => `<li><span>${esc(t(lang, k))}</span><b>${esc(v)}</b></li>`).join("")}</ul>${dlBtns(lang, a, rel, "btn btn-primary btn-block")}${sourceBtn(lang, rel, "btn btn-ghost btn-block")}` +
       `${isHttps(a.repositoryUrl) ? `<a class="btn btn-ghost btn-block" href="${esc(a.repositoryUrl)}" rel="noopener">${esc(t(lang, "app.viewSource"))}</a>` : ""}</aside></div></div></section>` +
       `<div class="container detail-body"><section><h2>${esc(t(lang, "app.features"))}</h2>${(a.features || []).length ? `<ul class="features">${a.features.map((f) => `<li><span>${esc(L(lang, f))}</span></li>`).join("")}</ul>` : `<p class="notice info">${esc(t(lang, "app.noFeatures"))}</p>`}</section>` +
       `<section><h2>${esc(t(lang, "app.screenshots"))}</h2>${shots.length ? `<div class="gallery">${shots.map((s, i) => `<img src="${esc(s.src)}" alt="${esc(L(lang, s.alt) || name + " " + (i + 1))}" loading="lazy">`).join("")}</div>` : `<p class="notice info">${esc(t(lang, "app.noScreens"))}</p>`}</section>` +
-      `<section id="history"><h2>${esc(t(lang, "app.history"))}</h2>${a.releases.length ? timeline(lang, a) : `<p class="notice info">${esc(t(lang, "app.noRelease"))}</p>`}</section></div>`;
+      `<section id="history"><h2>${esc(t(lang, "app.history"))}</h2>${a.releases.length ? timeline(lang, a) : `<p class="notice info">${esc(t(lang, "app.noRelease"))}</p>`}</section>${facts}</div>`;
     h = setContainer(h, "app-root", body);
     write(prefix(lang) + path + "index.html", h);
     if (lang === "ar" && a.status !== "placeholder") sitemap.push(path);
