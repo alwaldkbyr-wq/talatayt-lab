@@ -89,6 +89,11 @@
     }
     return String(s);
   }
+  // Cards download in one tap, so files of 100 MB or more show their size there too
+  function bigSize(rel) {
+    var s = rel ? fmtSize(rel.fileSize) : "";
+    return /GB$/.test(s) || (/MB$/.test(s) && parseFloat(s) >= 100) ? s : "";
+  }
   function cmpVersion(a, b) {
     var pa = cleanVersion(a).split(/[.\-+]/), pb = cleanVersion(b).split(/[.\-+]/);
     for (var i = 0; i < Math.max(pa.length, pb.length); i++) {
@@ -377,6 +382,7 @@
     var meta = [];
     if (app.currentVersion) meta.push('<span class="badge"><span class="ver">v' + esc(app.currentVersion) + "</span></span>");
     if (app.platform) meta.push('<span class="badge">' + esc(L(app.platform)) + "</span>");
+    if (bigSize(app.latest)) meta.push('<span class="badge"><span class="ver">' + esc(bigSize(app.latest)) + "</span></span>");
     var sb = statusBadge(app);
     if (sb) meta.push(sb);
     return '<article class="app-card reveal' + (app.isPublished ? "" : " is-placeholder") + '">' +
@@ -395,7 +401,7 @@
     var first = changelogLines(rel.changelog).filter(function (l) { return !l.h; }).map(function (l) { return l.text; }).slice(0, 2).join(" · ");
     return '<li class="release reveal">' +
       '<div class="release-app">' + iconHTML(app, "sm") + '<div><strong><a href="app.html?id=' + encodeURIComponent(app.id) + '">' + esc(L(app.name)) +
-      '</a></strong><small><span class="ver">v' + esc(rel.version) + "</span>" + (rel.date ? " · <time datetime=\"" + esc(rel.date) + "\">" + fmtDate(rel.date) + "</time>" : "") + "</small></div></div>" +
+      '</a></strong><small><span class="ver">v' + esc(rel.version) + "</span>" + (rel.date ? " · <time datetime=\"" + esc(rel.date) + "\">" + fmtDate(rel.date) + "</time>" : "") + (bigSize(rel) ? ' · <span class="ver">' + esc(bigSize(rel)) + "</span>" : "") + "</small></div></div>" +
       '<div class="release-info"><p class="summary">' + esc(first) + "</p></div>" +
       "<div>" + downloadBtn(app, rel, "btn btn-dark btn-sm") + "</div></li>";
   }

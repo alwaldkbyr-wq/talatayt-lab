@@ -1,6 +1,105 @@
 {
   "apps": [
     {
+      "id": "laghdaf-quran",
+      "status": "published",
+      "featured": false,
+      "name": {
+        "ar": "مصحف الشيخ محمد لغظف",
+        "en": "Sheikh Muhammad Laghdaf Quran"
+      },
+      "tagline": {
+        "ar": "مصحف صوتي كامل برواية ورش، يعمل دون إنترنت",
+        "en": "A complete audio Quran in the Warsh narration that works offline"
+      },
+      "description": {
+        "ar": "مصحف صوتي كامل بصوت الشيخ محمد لغظف ولد محمد سيدي برواية ورش: 114 سورة داخل التطبيق تعمل دون إنترنت، بلا إعلانات ولا حساب. صدقة جارية. حجم التنزيل 277 ميغابايت لأن التلاوة كلها داخل الملف.",
+        "en": "A complete audio Quran recited by Sheikh Muhammad Laghdaf Ould Muhammad Sidi in the Warsh narration: all 114 surahs are inside the app and play offline, with no ads and no account. An ongoing charity (sadaqah jariyah). The download is 277 MB because the full recitation is included."
+      },
+      "icon": "assets/apps/laghdaf-quran/icon.png",
+      "category": {
+        "ar": "القرآن الكريم",
+        "en": "Quran"
+      },
+      "platform": "Android",
+      "minimumAndroidVersion": "8.0",
+      "repositoryUrl": null,
+      "githubRepo": "alwaldkbyr-wq/talatayt-lab",
+      "githubTagPrefix": "laghdaf-quran-v",
+      "screenshots": [],
+      "features": [
+        {
+          "ar": "114 سورة كاملة داخل التطبيق، دون تنزيل إضافي",
+          "en": "All 114 surahs inside the app, with nothing more to download"
+        },
+        {
+          "ar": "أكمل من حيث وقفت: يحفظ آخر سورة وموضعها",
+          "en": "Resume where you stopped: the last surah and position are saved"
+        },
+        {
+          "ar": "متابعة الختمة وورد اليوم",
+          "en": "Khatma progress and a daily portion"
+        },
+        {
+          "ar": "بحث في السور بالاسم أو الرقم، وتصفية المكية والمدنية",
+          "en": "Search surahs by name or number, and filter Meccan and Medinan"
+        },
+        {
+          "ar": "مؤقّت للنوم، وتكرار، وعلامات للمواضع",
+          "en": "Sleep timer, repeat and position bookmarks"
+        },
+        {
+          "ar": "يستمر التشغيل في الخلفية",
+          "en": "Playback continues in the background"
+        }
+      ],
+      "privacy": [
+        {
+          "ar": "لا يطلب التطبيق صلاحية الإنترنت، ولا يحتاج إلى حساب، ولا يعرض إعلانات.",
+          "en": "The app does not request the internet permission, needs no account and shows no ads."
+        },
+        {
+          "ar": "يُحفظ موضع السماع والعلامات والختمة على هاتفك. وإذا كان النسخ الاحتياطي في أندرويد مفعّلًا فقد يشملها، ويُحفظ في حسابك لدى Google.",
+          "en": "Your listening position, bookmarks and khatma are stored on your phone. If Android backup is turned on, it may include them and store them in your Google account."
+        }
+      ],
+      "releases": [
+        {
+          "version": "0.3.1",
+          "versionCode": 24,
+          "date": "2027-01-02",
+          "changelog": {
+            "ar": [
+              "زر «شارك الأجر» يشارك رابط صفحة التطبيق على موقع تلاتيت لاب."
+            ],
+            "en": [
+              "The share button now shares the link to the app's page on the TALATAYT LAB site."
+            ]
+          },
+          "apkUrl": "https://github.com/alwaldkbyr-wq/talatayt-lab/releases/download/laghdaf-quran-v0.3.1/laghdaf-quran-0.3.1.apk",
+          "releaseUrl": "https://github.com/alwaldkbyr-wq/talatayt-lab/releases/tag/laghdaf-quran-v0.3.1",
+          "fileSize": "277 MB",
+          "sha256": "eb022373bea0409a6fe7babf50bfa0c98a94be27b9d9ca4fa3270f8089b1189c"
+        },
+        {
+          "version": "0.3.0",
+          "date": "2027-01-02",
+          "changelog": {
+            "ar": [
+              "أول إصدار منشور: المصحف الصوتي كاملًا داخل التطبيق."
+            ],
+            "en": [
+              "First published release, with the complete audio Quran inside the app."
+            ]
+          },
+          "apkUrl": "https://github.com/alwaldkbyr-wq/talatayt-lab/releases/download/laghdaf-quran-v0.3.0/laghdaf-quran-0.3.0.apk",
+          "releaseUrl": "https://github.com/alwaldkbyr-wq/talatayt-lab/releases/tag/laghdaf-quran-v0.3.0",
+          "fileSize": "277 MB",
+          "sha256": "0a4c121e5757edc9a8a8bc901229984d21c810e474d5cece1f161c962adcd210"
+        }
+      ]
+    },
+    {
       "id": "talatayt-board",
       "status": "published",
       "featured": false,
