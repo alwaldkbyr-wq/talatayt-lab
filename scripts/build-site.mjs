@@ -60,6 +60,7 @@ const fmtDate = (lang, iso) => {
   return new Intl.DateTimeFormat(lang === "ar" ? "ar-u-nu-latn" : "en-GB", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(d);
 };
 const fmtSize = (s) => (typeof s === "number" ? (s < 1048576 ? (s / 1024).toFixed(0) + " KB" : (s / 1048576).toFixed(1) + " MB") : s ? String(s) : "");
+const bigSize = (rel) => { const s = fmtSize(rel?.fileSize); return /GB$/.test(s) || (/MB$/.test(s) && parseFloat(s) >= 100) ? s : ""; };
 const cmpVersion = (a, b) => {
   const pa = cleanVersion(a).split(/[.\-+]/), pb = cleanVersion(b).split(/[.\-+]/);
   for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
@@ -163,7 +164,7 @@ const dlBtns = (lang, a, rel, cls) => {
 const card = (lang, a) => {
   const href = prefix(lang) + appPath(a);
   return `<article class="app-card${a.isPublished ? "" : " is-placeholder"}"><div class="app-card-top">${icon(lang, a)}<div><h3><a href="${href}">${esc(L(lang, a.name))}</a></h3><div class="cat">${esc(L(lang, a.category))}</div></div></div>` +
-    `<p class="desc">${esc(L(lang, a.tagline) || L(lang, a.description))}</p><div class="app-meta">${a.currentVersion ? `<span class="badge"><span class="ver">v${esc(a.currentVersion)}</span></span>` : ""}${a.platform ? `<span class="badge">${esc(L(lang, a.platform))}</span>` : ""}${statusBadge(lang, a)}</div>` +
+    `<p class="desc">${esc(L(lang, a.tagline) || L(lang, a.description))}</p><div class="app-meta">${a.currentVersion ? `<span class="badge"><span class="ver">v${esc(a.currentVersion)}</span></span>` : ""}${a.platform ? `<span class="badge">${esc(L(lang, a.platform))}</span>` : ""}${bigSize(a.latest) ? `<span class="badge"><span class="ver">${esc(bigSize(a.latest))}</span></span>` : ""}${statusBadge(lang, a)}</div>` +
     `<div class="app-actions">${dlBtn(lang, a, a.latest, "btn btn-primary btn-sm")}<a class="btn btn-ghost btn-sm" href="${href}">${esc(t(lang, "app.details"))}</a></div></article>`;
 };
 // Source archive of a release (GPL apps must offer it next to the download)
@@ -175,7 +176,7 @@ const timeline = (lang, a) => `<ol class="timeline">${a.releases.map((r, i) => {
     (r.sha256 ? `<p class="tl-hash"><span>${esc(t(lang, "app.sha256"))}</span><code>${esc(r.sha256)}</code></p>` : "") +
     `<div class="tl-actions">${dlBtn(lang, a, r, "btn btn-sm btn-ghost")}${isHttps(r.releaseUrl) ? `<a class="btn btn-ghost btn-sm" href="${esc(r.releaseUrl)}" rel="noopener">${esc(t(lang, "app.viewRelease"))}</a>` : ""}${sourceBtn(lang, r, "btn btn-ghost btn-sm")}</div></div></li>`;
 }).join("")}</ol>`;
-const releaseRow = (lang, a, r) => `<li class="release"><div class="release-app">${icon(lang, a, "sm")}<div><strong><a href="${prefix(lang) + appPath(a)}">${esc(L(lang, a.name))}</a></strong><small><span class="ver">v${esc(r.version)}</span>${r.date ? ` · <time datetime="${esc(r.date)}">${fmtDate(lang, r.date)}</time>` : ""}</small></div></div>` +
+const releaseRow = (lang, a, r) => `<li class="release"><div class="release-app">${icon(lang, a, "sm")}<div><strong><a href="${prefix(lang) + appPath(a)}">${esc(L(lang, a.name))}</a></strong><small><span class="ver">v${esc(r.version)}</span>${r.date ? ` · <time datetime="${esc(r.date)}">${fmtDate(lang, r.date)}</time>` : ""}${bigSize(r) ? ` · <span class="ver">${esc(bigSize(r))}</span>` : ""}</small></div></div>` +
   `<div class="release-info"><p class="summary">${esc(changelogLines(lang, r.changelog).filter((l) => !l.h).slice(0, 2).map((l) => l.text).join(" · "))}</p></div><div>${dlBtn(lang, a, r, "btn btn-dark btn-sm")}</div></li>`;
 const empty = (lang, k1, k2) => `<div class="empty"><h3>${esc(t(lang, k1))}</h3><p>${esc(t(lang, k2))}</p></div>`;
 
